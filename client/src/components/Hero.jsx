@@ -27,12 +27,12 @@ export default function Hero() {
   const ease = [0.16, 1, 0.3, 1];
 
   return (
-    <section ref={ref} className="relative overflow-hidden pt-28 pb-16 sm:pt-36 md:pb-24">
+    <section ref={ref} className="relative overflow-hidden pt-24 pb-10 sm:pt-36 sm:pb-16 md:pb-24">
       {/* Warm ambient glow */}
       <div className="pointer-events-none absolute inset-x-0 -top-20 h-[36rem] glow-gold opacity-70" />
       <div className="pointer-events-none absolute inset-0 grain" />
 
-      <div className="container-x relative grid items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <div className="container-x relative grid items-center gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         {/* ---------- Left: copy ---------- */}
         <motion.div style={{ y: textY, opacity: fade }}>
           {rating?.count > 0 && (
@@ -54,7 +54,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.05, ease }}
-            className="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.2rem]"
+            className="text-[2.25rem] leading-[1.06] min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"
           >
             {t("hero.titleA")}{" "}
             <span className="relative inline-block">
@@ -82,7 +82,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.18, ease }}
-            className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-fg-muted sm:text-lg"
+            className="mt-5 max-w-xl text-base leading-relaxed text-fg-muted sm:mt-6 sm:text-lg"
           >
             {product.shortDescription}
           </motion.p>
@@ -92,7 +92,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.28, ease }}
-            className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+            className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-8"
           >
             <span className="font-display text-4xl font-semibold sm:text-[2.75rem]">
               {inr(product.price)}
@@ -112,7 +112,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.36, ease }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row"
           >
             <Link to="/checkout" className="btn-gold group text-base">
               {t("hero.orderCod")}
@@ -139,7 +139,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.56, ease }}
-            className="mt-9 grid grid-cols-3 gap-3 border-t border-fg/8 pt-6"
+            className="mt-7 grid grid-cols-3 gap-2.5 border-t border-fg/8 pt-5 sm:mt-9 sm:gap-3 sm:pt-6"
           >
             {[
               { icon: Truck, title: t("hero.freeDelivery"), sub: t("hero.acrossIndia") },
@@ -148,8 +148,8 @@ export default function Hero() {
             ].map((t) => (
               <div key={t.title} className="flex flex-col gap-1.5">
                 <t.icon size={19} className="text-gold-ui" strokeWidth={1.6} />
-                <span className="text-sm font-medium leading-tight">{t.title}</span>
-                <span className="text-xs text-fg-muted/70">{t.sub}</span>
+                <span className="text-[13px] font-medium leading-tight sm:text-sm">{t.title}</span>
+                <span className="text-[11px] leading-tight text-fg-muted/70 sm:text-xs">{t.sub}</span>
               </div>
             ))}
           </motion.div>
@@ -163,7 +163,7 @@ export default function Hero() {
           transition={{ duration: 1.1, delay: 0.2, ease }}
           className="relative"
         >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-50 to-navy-200 dark:from-navy-100 dark:to-navy-300 ring-1 ring-gold/25 dark:ring-gold/35">
+          <div className="relative mx-auto aspect-square w-full max-w-[19rem] overflow-hidden rounded-[1.75rem] sm:aspect-[4/5] sm:max-w-md sm:rounded-[2rem] bg-gradient-to-br from-navy-50 to-navy-200 dark:from-navy-100 dark:to-navy-300 ring-1 ring-gold/25 dark:ring-gold/35">
             <div className="absolute inset-0 grain" />
             {product.images?.[0] && (
               <motion.img

@@ -14,7 +14,7 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="section bg-surface">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <p className="eyebrow mb-4">{t("faq.eyebrow")}</p>
           <h2 className="text-[2rem] sm:text-[2.75rem]">

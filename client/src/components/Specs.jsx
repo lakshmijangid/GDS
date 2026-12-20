@@ -23,11 +23,11 @@ export default function Specs() {
         <Reveal delay={0.1}>
           <dl className="divide-y divide-fg/8 border-y border-fg/8">
             {product.specs.map((s, i) => (
-              <div key={i} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
-                <dt className="text-sm font-medium uppercase tracking-wider text-fg-muted/80">
+              <div key={i} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5 sm:py-4">
+                <dt className="text-xs font-medium uppercase tracking-wider text-fg-muted/80 sm:text-sm">
                   {s.label}
                 </dt>
-                <dd className="text-right text-[15px] font-medium sm:text-base">{s.value}</dd>
+                <dd className="ml-auto text-right text-[15px] font-medium sm:text-base">{s.value}</dd>
               </div>
             ))}
           </dl>

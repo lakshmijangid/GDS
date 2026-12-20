@@ -18,7 +18,7 @@ export default function Reviews() {
   return (
     <section id="reviews" className="section">
       <div className="container-x">
-        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
           <p className="eyebrow mb-4">{t("reviews.eyebrow")}</p>
           <h2 className="text-[2rem] sm:text-5xl">
             {t("reviews.titleA")} <span className="italic text-gold-deep">{t("reviews.titleB")}</span>

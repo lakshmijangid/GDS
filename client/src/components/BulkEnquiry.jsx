@@ -39,7 +39,7 @@ export default function BulkEnquiry() {
 
   return (
     <section id="bulk" className="section bg-surface">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="container-x grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <span className="mb-5 inline-grid h-12 w-12 place-items-center rounded-2xl bg-ink text-gold-light">
             <Building2 size={21} strokeWidth={1.6} />

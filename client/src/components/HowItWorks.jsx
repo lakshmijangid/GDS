@@ -24,7 +24,7 @@ export default function HowItWorks() {
       <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-[50rem] -translate-x-1/2 glow-gold opacity-30" />
 
       <div className="container-x relative">
-        <Reveal className="mx-auto mb-16 max-w-2xl text-center">
+        <Reveal className="mx-auto mb-11 max-w-2xl text-center sm:mb-16">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-light">
             {t("how.eyebrow")}
           </p>
@@ -42,7 +42,7 @@ export default function HowItWorks() {
             <motion.div style={{ height: lineHeight }} className="w-full bg-gold-light" />
           </div>
 
-          <div className="space-y-10">
+          <div className="space-y-8 sm:space-y-10">
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.06}>
                 <div className="flex gap-5 sm:gap-7">

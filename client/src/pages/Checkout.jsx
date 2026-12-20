@@ -139,7 +139,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-surface pt-24 pb-32 sm:pb-20">
+    <div className="min-h-screen bg-surface pt-24 pb-28 sm:pb-20">
       <div className="container-x px-5 sm:px-8">
         <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg">
           <ArrowLeft size={16} /> {t("common.back")}
@@ -400,7 +400,11 @@ export default function Checkout() {
                   <span className="font-display text-2xl font-semibold tabular-nums">{inr(total)}</span>
                 </div>
 
-                <button type="submit" disabled={busy || !product.inStock} className="btn-gold w-full text-base">
+                <button
+                  type="submit"
+                  disabled={busy || !product.inStock}
+                  className="btn-gold hidden w-full text-base sm:inline-flex"
+                >
                   {busy ? (
                     <><Loader2 size={18} className="animate-spin" /> {t("checkout.placing")}</>
                   ) : (
@@ -408,7 +412,7 @@ export default function Checkout() {
                   )}
                 </button>
 
-                <p className="mt-3 text-center text-xs text-fg-muted/70">
+                <p className="mt-3 hidden text-center text-xs text-fg-muted/70 sm:block">
                   {t("checkout.noPayment")}
                 </p>
 
@@ -429,6 +433,37 @@ export default function Checkout() {
               </p>
             )}
           </aside>
+
+          {/* ---- Mobile: hamesha dikhne wala confirm bar ----
+               Mobile par summary poore form ke baad aati hai, isliye submit
+               button neeche chhup jaata tha. Ab wo hamesha haath ke paas hai. */}
+          <div
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-fg/10 bg-bg/95 px-4 py-3 backdrop-blur-xl sm:hidden"
+            style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 shrink-0">
+                <p className="text-[11px] leading-none text-fg-muted">{t("checkout.toPay")}</p>
+                <p className="font-display text-xl font-semibold leading-tight tabular-nums">
+                  {inr(total)}
+                </p>
+              </div>
+              <button
+                type="submit"
+                disabled={busy || !product.inStock}
+                className="btn-gold !min-h-12 flex-1 text-sm"
+              >
+                {busy ? (
+                  <><Loader2 size={17} className="animate-spin" /> {t("checkout.placing")}</>
+                ) : (
+                  <><Lock size={15} /> {t("checkout.confirm")}</>
+                )}
+              </button>
+            </div>
+            <p className="mt-1.5 text-center text-[11px] text-fg-muted/70">
+              {t("checkout.noPayment")}
+            </p>
+          </div>
         </form>
       </div>
     </div>

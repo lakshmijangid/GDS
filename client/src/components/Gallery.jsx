@@ -21,7 +21,7 @@ export default function Gallery() {
 
   return (
     <section className="section bg-surface">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="container-x grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <p className="eyebrow mb-4">{t("gallery.eyebrow")}</p>
           <h2 className="text-[2rem] sm:text-5xl">
@@ -68,14 +68,14 @@ export default function Gallery() {
                 <button
                   onClick={() => go(active - 1)}
                   aria-label={t("gallery.prev")}
-                  className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-navy-900/80 text-on-ink shadow-md backdrop-blur-sm transition-colors hover:bg-navy-900"
+                  className="absolute left-2 top-1/2 grid h-10 w-10 sm:left-3 sm:h-11 sm:w-11 -translate-y-1/2 place-items-center rounded-full bg-navy-900/80 text-on-ink shadow-md backdrop-blur-sm transition-colors hover:bg-navy-900"
                 >
                   <ChevronLeft size={19} />
                 </button>
                 <button
                   onClick={() => go(active + 1)}
                   aria-label={t("gallery.next")}
-                  className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-navy-900/80 text-on-ink shadow-md backdrop-blur-sm transition-colors hover:bg-navy-900"
+                  className="absolute right-2 top-1/2 grid h-10 w-10 sm:right-3 sm:h-11 sm:w-11 -translate-y-1/2 place-items-center rounded-full bg-navy-900/80 text-on-ink shadow-md backdrop-blur-sm transition-colors hover:bg-navy-900"
                 >
                   <ChevronRight size={19} />
                 </button>
@@ -84,7 +84,7 @@ export default function Gallery() {
           </div>
 
           {images.length > 1 && (
-            <div className="mt-4 flex gap-3">
+            <div className="mt-3 flex gap-2 sm:mt-4 sm:gap-3">
               {images.map((img, i) => (
                 <button
                   key={i}

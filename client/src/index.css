@@ -281,7 +281,7 @@
     color: var(--color-gold-deep);
   }
 
-  .section { @apply px-5 py-20 sm:px-8 md:py-28; }
+  .section { @apply px-5 py-14 sm:px-8 sm:py-20 md:py-28; }
   .container-x { @apply mx-auto w-full max-w-6xl; }
 }
 

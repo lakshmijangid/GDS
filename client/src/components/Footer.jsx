@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-ink text-on-ink grain">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 glow-gold opacity-40" />
 
-      <div className="container-x relative px-5 py-16 sm:px-8">
+      <div className="container-x relative px-5 pb-28 pt-14 sm:px-8 sm:pb-16 sm:pt-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo variant="full" tone="light" className="mb-5 h-28 w-auto" />
@@ -93,7 +93,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-on-ink/10 pt-6 text-xs text-on-ink/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-on-ink/10 pt-6 sm:mt-14 text-xs text-on-ink/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {settings?.brandName || t("common.brand")}. {t("footer.rights")}</p>
           <p className="flex items-center gap-4">
             <span>{t("trust.cod")}</span>
