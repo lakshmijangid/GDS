@@ -38,7 +38,7 @@ export async function seedData() {
 
   /* ---------- SETTINGS ---------- */
   const s = await Settings.get();
-  s.brandName = "GAJUU Digital Stick";
+  s.brandName = "Gajju Digital Stick";
   s.announcement =
     "Tested by 50+ users · INSPIRE Award — district, state and national level · Cash on Delivery across India";
   s.announcementHi =
@@ -58,19 +58,19 @@ export async function seedData() {
   /* ---------- PRODUCT ---------- */
   let product = await Product.findOne({});
   const data = {
-    name: "GAJUU Digital Stick",
+    name: "Gajju Digital Stick",
     tagline: "Support, confidence and independence at every step",
     price: 2000,
     mrp: 3000,
     shortDescription:
       "A multifunctional walking stick built for elders — with a folding seat, rechargeable LED light, reflective strip, Bluetooth speaker and phone charging. Support while you walk, and the things you need along the way.",
     description: [
-      "The idea was born on a bus journey. An elderly man was carrying an ordinary walking stick, but there was nowhere for him to sit. \u201cI gave him my seat today \u2014 but who will give him one tomorrow?\u201d That question became the GAJUU Digital Stick.",
+      "The idea was born on a bus journey. An elderly man was carrying an ordinary walking stick, but there was nowhere for him to sit. \u201cI gave him my seat today \u2014 but who will give him one tomorrow?\u201d That question became the Gajju Digital Stick.",
       "A folding seat came first. Research and development then added a rechargeable LED light, a reflective strip for night-time visibility, a Bluetooth speaker and phone charging \u2014 about 60 prototypes in all before the first final version on 20 October 2025.",
       "The body is aluminium and the whole stick weighs about 850\u2013900 grams, so it folds up and travels easily. More than 50 people have used and tested it, and it has been shown to the district collector and presented at the district-level INSPIRE Award exhibition.",
     ],
     images: [
-      { url: "/images/product-1.svg", alt: "GAJUU Digital Stick \u2014 full view" },
+      { url: "/images/product-1.svg", alt: "Gajju Digital Stick \u2014 full view" },
       { url: "/images/product-2.svg", alt: "Folding seat" },
       { url: "/images/product-3.svg", alt: "LED light and reflective strip" },
       { url: "/images/product-4.svg", alt: "Folded, ready to carry" },
@@ -135,7 +135,7 @@ export async function seedData() {
     ],
     variants: [
       { label: "Standard \u2014 Aluminium", labelHi: "स्टैंडर्ड \u2014 एल्युमिनियम",
-        sku: "GAJUU-STD", note: "Folding seat, LED light, speaker and phone charging",
+        sku: "GAJJU-STD", note: "Folding seat, LED light, speaker and phone charging",
         noteHi: "फ़ोल्डिंग सीट, एलईडी लाइट, स्पीकर और फ़ोन चार्जिंग",
         priceDiff: 0, stock: 60 },
     ],
@@ -146,12 +146,12 @@ export async function seedData() {
 
     /* ---------- हिंदी सामग्री ---------- */
     hi: {
-      name: "GAJUU Digital Stick",
+      name: "Gajju Digital Stick",
       tagline: "हर कदम पर सहारा, विश्वास और आत्मनिर्भरता",
       shortDescription:
         "बुज़ुर्गों के लिए बनी multifunctional वॉकिंग स्टिक — फ़ोल्डिंग सीट, रिचार्जेबल एलईडी लाइट, रिफ़्लेक्टिव स्ट्रिप, ब्लूटूथ स्पीकर और फ़ोन चार्जिंग के साथ। चलने का सहारा, और साथ में ज़रूरत की सुविधाएँ।",
       description: [
-        "यह विचार एक बस यात्रा में जन्मा। एक बुज़ुर्ग के पास साधारण वॉकिंग स्टिक थी, लेकिन उन्हें बैठने की जगह नहीं मिल रही थी। “आज तो मैंने उन्हें सीट दे दी, लेकिन आगे कौन देगा?” — इसी सवाल से GAJUU Digital Stick बनी।",
+        "यह विचार एक बस यात्रा में जन्मा। एक बुज़ुर्ग के पास साधारण वॉकिंग स्टिक थी, लेकिन उन्हें बैठने की जगह नहीं मिल रही थी। “आज तो मैंने उन्हें सीट दे दी, लेकिन आगे कौन देगा?” — इसी सवाल से Gajju Digital Stick बनी।",
         "सबसे पहले छड़ी में फ़ोल्डिंग सीट जोड़ी गई। फिर research और development के बाद रिचार्जेबल एलईडी लाइट, रात में दिखने के लिए रिफ़्लेक्टिव स्ट्रिप, ब्लूटूथ स्पीकर और फ़ोन चार्जिंग भी जुड़ीं — लगभग 60 प्रोटोटाइप बनाने के बाद 20 अक्टूबर 2025 को पहला final prototype तैयार हुआ।",
         "ढाँचा एल्युमिनियम का है और पूरी छड़ी का वज़न लगभग 850–900 ग्राम, इसलिए यह आसानी से मुड़कर साथ चली जाती है। 50 से ज़्यादा लोग इसे इस्तेमाल करके जाँच चुके हैं, और इसे ज़िला कलेक्टर के सामने तथा ज़िला स्तरीय INSPIRE Award प्रदर्शनी में प्रस्तुत किया जा चुका है।",
       ],
