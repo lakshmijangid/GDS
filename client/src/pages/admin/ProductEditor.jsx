@@ -275,7 +275,7 @@ export default function ProductEditor() {
                     <label className="label !text-xs">{t("admin.product.icon")}</label>
                     <select className="field !min-h-11 !py-2" value={f.icon || "shield"}
                             onChange={(e) => setList("features", i, { ...f, icon: e.target.value })}>
-                      {["flashlight","siren","shield","ruler","feather","battery"].map((ic) => (
+                      {["seat","light","reflective","speaker","charging","aluminium","portable","mobility","flashlight","shield","ruler","battery"].map((ic) => (
                         <option key={ic} value={ic}>{ic}</option>
                       ))}
                     </select>

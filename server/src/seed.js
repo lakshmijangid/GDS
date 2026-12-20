@@ -38,13 +38,15 @@ export async function seedData() {
 
   /* ---------- SETTINGS ---------- */
   const s = await Settings.get();
-  s.brandName = "Gajju Digital Stick";
-  s.announcement = "Cash on Delivery across India · 7-day return · 1-year warranty";
-  s.announcementHi = "पूरे भारत में कैश ऑन डिलीवरी · 7 दिन में वापसी · 1 वर्ष की वारंटी";
-  s.phone = s.phone || "9999999999";
-  s.whatsapp = s.whatsapp || "9999999999";
-  s.email = s.email || "care@gajjudigitalstick.com";
-  s.addressText = s.addressText || "Gajju Digital Stick, India";
+  s.brandName = "GAJUU Digital Stick";
+  s.announcement =
+    "Tested by 50+ users · INSPIRE Award — district, state and national level · Cash on Delivery across India";
+  s.announcementHi =
+    "50+ लोगों द्वारा परखा गया · INSPIRE Award — ज़िला, राज्य व राष्ट्रीय स्तर · पूरे भारत में कैश ऑन डिलीवरी";
+  s.phone = "9929485161";
+  s.whatsapp = "9929485161";
+  s.email = "sgajanand895@gmail.com";
+  s.addressText = "Gajju Research Tech, Jaisangsar, Churu, Rajasthan";
   s.shippingFee = 0;
   s.freeShippingAbove = 0;
   s.codExtraFee = 0;
@@ -56,115 +58,86 @@ export async function seedData() {
   /* ---------- PRODUCT ---------- */
   let product = await Product.findOne({});
   const data = {
-    name: "Gajju Digital Stick",
-    tagline: "Confidence in every step",
-    price: 2499,
-    mrp: 3999,
+    name: "GAJUU Digital Stick",
+    tagline: "Support, confidence and independence at every step",
+    price: 2000,
+    mrp: 3000,
     shortDescription:
-      "A smart walking stick built for elders — with an LED torch, SOS alarm, anti-slip base and adjustable height. So that the confidence to walk never fades.",
+      "A multifunctional walking stick built for elders — with a folding seat, rechargeable LED light, reflective strip, Bluetooth speaker and phone charging. Support while you walk, and the things you need along the way.",
     description: [
-      "The Gajju Digital Stick is not just a support — it is your parents' independence. Walking gets harder with age, but with the right support every step becomes easy again.",
-      "Made from aircraft-grade aluminium, it is light to carry and still holds up to 120 kg. A built-in LED torch lights the way at night, and in an emergency a single button sets off a loud SOS alarm that can be heard up to 100 metres away.",
-      "The anti-slip rubber base keeps its grip on wet and uneven floors alike. The height adjusts across 6 levels, so it is a perfect fit for every build.",
+      "The idea was born on a bus journey. An elderly man was carrying an ordinary walking stick, but there was nowhere for him to sit. \u201cI gave him my seat today \u2014 but who will give him one tomorrow?\u201d That question became the GAJUU Digital Stick.",
+      "A folding seat came first. Research and development then added a rechargeable LED light, a reflective strip for night-time visibility, a Bluetooth speaker and phone charging \u2014 about 60 prototypes in all before the first final version on 20 October 2025.",
+      "The body is aluminium and the whole stick weighs about 850\u2013900 grams, so it folds up and travels easily. More than 50 people have used and tested it, and it has been shown to the district collector and presented at the district-level INSPIRE Award exhibition.",
     ],
     images: [
-      { url: "/images/product-1.svg", alt: "Gajju Digital Stick — full view" },
-      { url: "/images/product-2.svg", alt: "LED torch and SOS button" },
-      { url: "/images/product-3.svg", alt: "Anti-slip base close up" },
-      { url: "/images/product-4.svg", alt: "Adjustable height levels" },
+      { url: "/images/product-1.svg", alt: "GAJUU Digital Stick \u2014 full view" },
+      { url: "/images/product-2.svg", alt: "Folding seat" },
+      { url: "/images/product-3.svg", alt: "LED light and reflective strip" },
+      { url: "/images/product-4.svg", alt: "Folded, ready to carry" },
     ],
     videoUrl: "",
     highlights: [
-      "Built-in LED torch — a clear path at night",
-      "SOS emergency alarm — heard up to 100 metres away",
-      "Anti-slip rubber base — grip even on wet floors",
-      "6-level adjustable height — fits every build",
-      "Just 480 grams — easy to carry",
-      "Supports up to 120 kg",
+      "Folding seat \u2014 sit and rest wherever you are",
+      "Rechargeable LED light for night and low light",
+      "Reflective / radium strip \u2014 seen from a distance on the road",
+      "Bluetooth speaker for music and audio",
+      "Phone charging while you are out",
+      "Aluminium body \u2014 about 850\u2013900 grams",
+      "Folds compact, easy to carry along",
     ],
     features: [
-      {
-        icon: "flashlight",
-        title: "LED Torch",
-        text: "The bright LED in the handle lights the way clearly on a night trip to the bathroom or a walk outside.",
-      },
-      {
-        icon: "siren",
-        title: "SOS Alarm",
-        text: "One press sets off an alarm heard up to 100 metres away — call for help instantly after a fall or when feeling unwell.",
-      },
-      {
-        icon: "shield",
-        title: "Anti-Slip Base",
-        text: "The wide rubber base grips firmly everywhere — a wet bathroom, marble floors and rough paths alike.",
-      },
-      {
-        icon: "ruler",
-        title: "Adjustable Height",
-        text: "6 levels from 76 cm to 96 cm — set the height with one button, without any tools.",
-      },
-      {
-        icon: "feather",
-        title: "Light yet Strong",
-        text: "Aircraft-grade aluminium — just 480 grams, and yet it comfortably holds up to 120 kg.",
-      },
-      {
-        icon: "battery",
-        title: "Long Battery",
-        text: "Charge once, walk for 20 days. USB-C charging — the same charger as most phones.",
-      },
+      { icon: "seat", title: "Folding Seat",
+        text: "Open the seat and rest whenever you need to, right where you are \u2014 no bench required." },
+      { icon: "light", title: "Rechargeable LED Light",
+        text: "Lights the path at night and in low light, and charges again in minutes." },
+      { icon: "reflective", title: "Reflective / Radium Strip",
+        text: "Makes the user easy to spot from a distance on the road after dark." },
+      { icon: "speaker", title: "Bluetooth Speaker",
+        text: "Play music or audio straight from the stick while walking or resting." },
+      { icon: "charging", title: "Phone Charging",
+        text: "Keep a phone charged while out of the house \u2014 useful on long trips." },
+      { icon: "aluminium", title: "Aluminium Body",
+        text: "A light frame at about 850\u2013900 grams, built to be carried every day." },
+      { icon: "portable", title: "Compact and Portable",
+        text: "Folds down easily so it fits in a bus, a car or beside a chair." },
+      { icon: "mobility", title: "Mobility Support",
+        text: "Steady, everyday walking support \u2014 the job a good stick must do first." },
     ],
     specs: [
-      { label: "Material", value: "Aircraft-grade aluminium alloy" },
-      { label: "Weight", value: "480 grams" },
-      { label: "Height range", value: "76 cm – 96 cm (6 levels)" },
-      { label: "Max load", value: "120 kg" },
-      { label: "Torch", value: "3W LED, ~60 hours" },
-      { label: "Alarm", value: "Up to 110 dB, 100 m range" },
-      { label: "Battery", value: "1200 mAh, USB-C charging" },
-      { label: "Backup", value: "Up to 20 days per charge" },
-      { label: "Warranty", value: "12 months" },
-      { label: "Box contains", value: "Stick, USB-C cable, user guide (Hindi + English)" },
+      { label: "Total weight", value: "About 850\u2013900 grams" },
+      { label: "Body", value: "Aluminium" },
+      { label: "Folding seat", value: "Plastic (PP), 10\u201312 inch" },
+      { label: "Light", value: "Rechargeable LED" },
+      { label: "Charging time", value: "18\u201320 minutes" },
+      { label: "Use per charge", value: "About 7 days" },
+      { label: "Visibility", value: "Reflective / radium strip" },
+      { label: "Audio", value: "Bluetooth speaker" },
+      { label: "Phone charging", value: "USB output" },
+      { label: "Made in", value: "Churu, Rajasthan, India" },
     ],
     faqs: [
-      {
-        q: "Is the stick heavy?",
-        a: "Not at all. It weighs just 480 grams — only a little more than a large mobile phone. Elders can use it comfortably all day.",
-      },
-      {
-        q: "How do I adjust the height?",
-        a: "There is a push-button lock on the stick. Press the button, set the stick to the height you want, release the button and it locks. No tools needed.",
-      },
-      {
-        q: "How does the SOS alarm work?",
-        a: "There is a red button on the handle. Hold it for 2 seconds and a loud alarm starts, audible up to about 100 metres. Press it again to stop.",
-      },
-      {
-        q: "How long does a charge last?",
-        a: "With normal use a single charge lasts 15–20 days. It charges over a USB-C cable — the same cable most new phones use.",
-      },
-      {
-        q: "How do I pay?",
-        a: "Cash on Delivery is available right now — pay nothing while ordering, and hand the cash to the delivery agent when the product arrives. Online payment is coming soon.",
-      },
-      {
-        q: "How many days does delivery take?",
-        a: "3–6 working days for most PIN codes. We call you with an update as soon as the order is confirmed.",
-      },
-      {
-        q: "What if we don't like it?",
-        a: "You can return it within 7 days. The product should be in its original condition. Tell us by phone or WhatsApp and we will arrange the pickup.",
-      },
-      {
-        q: "How long is the warranty?",
-        a: "12 months — manufacturing defects and electronics problems are covered.",
-      },
+      { q: "Is there really a seat in the stick?",
+        a: "Yes. A folding seat opens out of the stick so the user can sit down and rest anywhere \u2014 at a bus stop, in a queue or on a walk. The seat is PP plastic, 10\u201312 inch wide." },
+      { q: "How heavy is it?",
+        a: "About 850\u2013900 grams. The body is aluminium, so it stays light enough to carry every day even with the seat and electronics built in." },
+      { q: "How long does charging take and how long does it last?",
+        a: "Charging takes about 18\u201320 minutes, and one charge lasts around 7 days in normal use. These are the figures from our own testing." },
+      { q: "Can it really play music?",
+        a: "Yes. A Bluetooth speaker is built into the stick, so a phone can be paired to play music or audio while walking or resting." },
+      { q: "Can it charge a phone?",
+        a: "Yes. The stick has a USB output, so a phone can be charged from it while out of the house." },
+      { q: "Is it safe to use at night?",
+        a: "The rechargeable LED light shows the path ahead, and the reflective / radium strip makes the user visible to traffic from a distance." },
+      { q: "How do I pay?",
+        a: "Cash on Delivery is available right now \u2014 pay nothing while ordering, and hand the cash to the delivery agent when the product arrives. Online payment is coming soon." },
+      { q: "How many days does delivery take?",
+        a: "3\u20136 working days for most PIN codes. We call you to confirm as soon as the order comes in." },
     ],
     variants: [
-      { label: "Classic Black", labelHi: "क्लासिक ब्लैक", sku: "GDS-BLK", note: "Our most popular finish", noteHi: "सबसे ज़्यादा पसंद किया जाने वाला", priceDiff: 0, stock: 40 },
-      { label: "Royal Maroon", labelHi: "रॉयल मैरून", sku: "GDS-MRN", note: "Warm premium finish", noteHi: "गर्म प्रीमियम फ़िनिश", priceDiff: 0, stock: 25 },
-      { label: "Steel Grey", labelHi: "स्टील ग्रे", sku: "GDS-GRY", note: "Matte metallic look", noteHi: "मैट मेटैलिक लुक", priceDiff: 0, stock: 18 },
-      { label: "Pearl White", labelHi: "पर्ल व्हाइट", sku: "GDS-WHT", note: "Limited edition", noteHi: "लिमिटेड एडिशन", priceDiff: 200, stock: 8 },
+      { label: "Standard \u2014 Aluminium", labelHi: "स्टैंडर्ड \u2014 एल्युमिनियम",
+        sku: "GAJUU-STD", note: "Folding seat, LED light, speaker and phone charging",
+        noteHi: "फ़ोल्डिंग सीट, एलईडी लाइट, स्पीकर और फ़ोन चार्जिंग",
+        priceDiff: 0, stock: 60 },
     ],
     warrantyMonths: 12,
     returnDays: 7,
@@ -173,100 +146,71 @@ export async function seedData() {
 
     /* ---------- हिंदी सामग्री ---------- */
     hi: {
-      name: "Gajju Digital Stick",
-      tagline: "हर क़दम पर भरोसा",
+      name: "GAJUU Digital Stick",
+      tagline: "हर कदम पर सहारा, विश्वास और आत्मनिर्भरता",
       shortDescription:
-        "बुज़ुर्गों के लिए बनाई गई स्मार्ट वॉकिंग स्टिक — एलईडी टॉर्च, एसओएस अलार्म, फिसलन-रोधी आधार और समायोज्य ऊँचाई के साथ। ताकि चलने का आत्मविश्वास कभी कम न हो।",
+        "बुज़ुर्गों के लिए बनी multifunctional वॉकिंग स्टिक — फ़ोल्डिंग सीट, रिचार्जेबल एलईडी लाइट, रिफ़्लेक्टिव स्ट्रिप, ब्लूटूथ स्पीकर और फ़ोन चार्जिंग के साथ। चलने का सहारा, और साथ में ज़रूरत की सुविधाएँ।",
       description: [
-        "Gajju Digital Stick सिर्फ़ एक सहारा नहीं — यह आपके माता-पिता की आज़ादी है। उम्र के साथ चलना मुश्किल हो जाता है, लेकिन सही सहारा मिले तो हर क़दम फिर से आसान बन जाता है।",
-        "एयरक्राफ़्ट-ग्रेड एल्युमिनियम से बनी यह छड़ी हल्की भी है और 120 किलो तक का वज़न सँभाल लेती है। रात में रास्ता दिखाने के लिए बिल्ट-इन एलईडी टॉर्च, और किसी भी आपात स्थिति में एक बटन दबाते ही तेज़ एसओएस अलार्म बजता है जो 100 मीटर तक सुनाई देता है।",
-        "फिसलन-रोधी रबर आधार गीले और ऊबड़-खाबड़, दोनों तरह के फ़र्श पर पकड़ बनाए रखता है। ऊँचाई 6 स्तरों में समायोजित होती है, इसलिए हर क़द के लिए एकदम सही फ़िट।",
+        "यह विचार एक बस यात्रा में जन्मा। एक बुज़ुर्ग के पास साधारण वॉकिंग स्टिक थी, लेकिन उन्हें बैठने की जगह नहीं मिल रही थी। “आज तो मैंने उन्हें सीट दे दी, लेकिन आगे कौन देगा?” — इसी सवाल से GAJUU Digital Stick बनी।",
+        "सबसे पहले छड़ी में फ़ोल्डिंग सीट जोड़ी गई। फिर research और development के बाद रिचार्जेबल एलईडी लाइट, रात में दिखने के लिए रिफ़्लेक्टिव स्ट्रिप, ब्लूटूथ स्पीकर और फ़ोन चार्जिंग भी जुड़ीं — लगभग 60 प्रोटोटाइप बनाने के बाद 20 अक्टूबर 2025 को पहला final prototype तैयार हुआ।",
+        "ढाँचा एल्युमिनियम का है और पूरी छड़ी का वज़न लगभग 850–900 ग्राम, इसलिए यह आसानी से मुड़कर साथ चली जाती है। 50 से ज़्यादा लोग इसे इस्तेमाल करके जाँच चुके हैं, और इसे ज़िला कलेक्टर के सामने तथा ज़िला स्तरीय INSPIRE Award प्रदर्शनी में प्रस्तुत किया जा चुका है।",
       ],
       highlights: [
-        "बिल्ट-इन एलईडी टॉर्च — रात में साफ़ रास्ता",
-        "एसओएस आपातकालीन अलार्म — 100 मीटर तक सुनाई देता है",
-        "फिसलन-रोधी रबर आधार — गीले फ़र्श पर भी मज़बूत पकड़",
-        "6 स्तरों में समायोज्य ऊँचाई — हर क़द के लिए सही",
-        "केवल 480 ग्राम — उठाने में आसान",
-        "120 किलो तक वज़न सहने की क्षमता",
+        "फ़ोल्डिंग सीट — जहाँ हैं वहीं बैठकर आराम",
+        "रात और कम रोशनी के लिए रिचार्जेबल एलईडी लाइट",
+        "रिफ़्लेक्टिव / रेडियम स्ट्रिप — सड़क पर दूर से पहचान",
+        "संगीत और ऑडियो के लिए ब्लूटूथ स्पीकर",
+        "बाहर रहते हुए भी फ़ोन चार्जिंग",
+        "एल्युमिनियम बॉडी — लगभग 850–900 ग्राम",
+        "मुड़कर छोटी हो जाती है, साथ ले जाना आसान",
       ],
       features: [
-        {
-          icon: "flashlight",
-          title: "एलईडी टॉर्च",
-          text: "हैंडल पर लगी तेज़ एलईडी रात को शौचालय जाते समय या बाहर टहलते समय रास्ता साफ़ दिखाती है।",
-        },
-        {
-          icon: "siren",
-          title: "एसओएस अलार्म",
-          text: "एक बटन दबाकर 100 मीटर तक सुनाई देने वाला अलार्म — गिर जाने या तबीयत बिगड़ने पर तुरंत मदद बुलाएँ।",
-        },
-        {
-          icon: "shield",
-          title: "फिसलन-रोधी आधार",
-          text: "चौड़ा रबर आधार गीले बाथरूम, संगमरमर और कच्चे रास्ते — हर जगह मज़बूत पकड़ बनाता है।",
-        },
-        {
-          icon: "ruler",
-          title: "समायोज्य ऊँचाई",
-          text: "76 सेमी से 96 सेमी तक 6 स्तर — एक बटन से ऊँचाई सेट करें, बिना किसी औज़ार के।",
-        },
-        {
-          icon: "feather",
-          title: "हल्की और मज़बूत",
-          text: "एयरक्राफ़्ट-ग्रेड एल्युमिनियम — केवल 480 ग्राम, फिर भी 120 किलो तक का भार आराम से सँभालती है।",
-        },
-        {
-          icon: "battery",
-          title: "लंबी बैटरी",
-          text: "एक बार चार्ज करें, 20 दिन तक चलें। यूएसबी-सी से चार्जिंग — वही चार्जर जो ज़्यादातर फ़ोन में आता है।",
-        },
+        { icon: "seat", title: "फ़ोल्डिंग सीट",
+          text: "सीट खोलिए और जहाँ हैं वहीं बैठकर आराम कीजिए — बेंच ढूँढ़ने की ज़रूरत नहीं।" },
+        { icon: "light", title: "रिचार्जेबल एलईडी लाइट",
+          text: "रात और कम रोशनी में रास्ता दिखाती है, और कुछ ही मिनटों में फिर चार्ज हो जाती है।" },
+        { icon: "reflective", title: "रिफ़्लेक्टिव / रेडियम स्ट्रिप",
+          text: "अँधेरे के बाद सड़क पर उपयोगकर्ता दूर से ही नज़र आ जाते हैं।" },
+        { icon: "speaker", title: "ब्लूटूथ स्पीकर",
+          text: "चलते हुए या बैठकर, छड़ी से ही संगीत या ऑडियो सुन सकते हैं।" },
+        { icon: "charging", title: "फ़ोन चार्जिंग",
+          text: "घर से बाहर रहते हुए भी फ़ोन चार्ज रखें — लंबी यात्रा में बहुत काम आता है।" },
+        { icon: "aluminium", title: "एल्युमिनियम बॉडी",
+          text: "लगभग 850–900 ग्राम का हल्का ढाँचा, रोज़ साथ ले जाने के लिए बना।" },
+        { icon: "portable", title: "कॉम्पैक्ट और पोर्टेबल",
+          text: "आसानी से मुड़ जाती है — बस, गाड़ी या कुर्सी के पास आराम से रखी जा सकती है।" },
+        { icon: "mobility", title: "चलने का सहारा",
+          text: "रोज़मर्रा का मज़बूत सहारा — जो काम एक अच्छी छड़ी को सबसे पहले करना चाहिए।" },
       ],
       specs: [
-        { label: "सामग्री", value: "एयरक्राफ़्ट-ग्रेड एल्युमिनियम मिश्र धातु" },
-        { label: "वज़न", value: "480 ग्राम" },
-        { label: "ऊँचाई", value: "76 सेमी – 96 सेमी (6 स्तर)" },
-        { label: "अधिकतम भार", value: "120 किलोग्राम" },
-        { label: "टॉर्च", value: "3W एलईडी, लगभग 60 घंटे" },
-        { label: "अलार्म", value: "110 डेसिबल तक, 100 मीटर की सीमा" },
-        { label: "बैटरी", value: "1200 एमएएच, यूएसबी-सी चार्जिंग" },
-        { label: "बैकअप", value: "एक चार्ज में 20 दिन तक" },
-        { label: "वारंटी", value: "12 महीने" },
-        { label: "डिब्बे में", value: "छड़ी, यूएसबी-सी केबल, गाइड (हिंदी + अंग्रेज़ी)" },
+        { label: "कुल वज़न", value: "लगभग 850–900 ग्राम" },
+        { label: "बॉडी", value: "एल्युमिनियम" },
+        { label: "फ़ोल्डिंग सीट", value: "प्लास्टिक (PP), 10–12 इंच" },
+        { label: "लाइट", value: "रिचार्जेबल एलईडी" },
+        { label: "चार्जिंग समय", value: "18–20 मिनट" },
+        { label: "एक चार्ज में उपयोग", value: "लगभग 7 दिन" },
+        { label: "दृश्यता", value: "रिफ़्लेक्टिव / रेडियम स्ट्रिप" },
+        { label: "ऑडियो", value: "ब्लूटूथ स्पीकर" },
+        { label: "फ़ोन चार्जिंग", value: "यूएसबी आउटपुट" },
+        { label: "निर्माण", value: "चूरू, राजस्थान, भारत" },
       ],
       faqs: [
-        {
-          q: "क्या यह छड़ी भारी होती है?",
-          a: "बिलकुल नहीं। यह केवल 480 ग्राम की है — एक बड़े मोबाइल फ़ोन से थोड़ी ही ज़्यादा। बुज़ुर्ग इसे दिन भर आराम से इस्तेमाल कर सकते हैं।",
-        },
-        {
-          q: "ऊँचाई कैसे समायोजित करें?",
-          a: "छड़ी पर एक पुश-बटन लॉक है। बटन दबाएँ, छड़ी को मनचाही ऊँचाई पर सेट करें, बटन छोड़ दें — लॉक हो जाएगी। किसी औज़ार की ज़रूरत नहीं।",
-        },
-        {
-          q: "एसओएस अलार्म कैसे काम करता है?",
-          a: "हैंडल पर लाल रंग का बटन है। उसे 2 सेकंड दबाए रखने पर तेज़ अलार्म बजना शुरू हो जाता है, जो लगभग 100 मीटर तक सुनाई देता है। दोबारा दबाने पर बंद हो जाता है।",
-        },
-        {
-          q: "एक चार्ज कितने दिन चलता है?",
-          a: "सामान्य उपयोग में एक चार्ज 15–20 दिन चलता है। यह यूएसबी-सी केबल से चार्ज होती है — वही केबल जो ज़्यादातर नए फ़ोन में आती है।",
-        },
-        {
-          q: "भुगतान कैसे करना है?",
-          a: "अभी कैश ऑन डिलीवरी उपलब्ध है — ऑर्डर करते समय कुछ नहीं देना, सामान मिलने पर डिलीवरी एजेंट को नक़द भुगतान करें। ऑनलाइन भुगतान जल्द आ रहा है।",
-        },
-        {
-          q: "डिलीवरी कितने दिन में आएगी?",
-          a: "ज़्यादातर पिन कोड पर 3–6 कार्य दिवस। ऑर्डर की पुष्टि होते ही हम आपको फ़ोन पर जानकारी देते हैं।",
-        },
-        {
-          q: "अगर पसंद न आए तो?",
-          a: "7 दिन के भीतर वापस कर सकते हैं। उत्पाद मूल स्थिति में होना चाहिए। हमें फ़ोन या व्हाट्सऐप पर बताएँ, हम पिकअप की व्यवस्था कर देंगे।",
-        },
-        {
-          q: "वारंटी कितनी है?",
-          a: "12 महीने की वारंटी — निर्माण दोष या इलेक्ट्रॉनिक्स की समस्या इसमें शामिल है।",
-        },
+        { q: "क्या सच में छड़ी में सीट होती है?",
+          a: "जी हाँ। छड़ी में से फ़ोल्डिंग सीट खुलती है, जिस पर कहीं भी बैठकर आराम किया जा सकता है — बस स्टॉप पर, लाइन में या टहलते हुए। सीट PP प्लास्टिक की है, 10–12 इंच चौड़ी।" },
+        { q: "इसका वज़न कितना है?",
+          a: "लगभग 850–900 ग्राम। बॉडी एल्युमिनियम की है, इसलिए सीट और इलेक्ट्रॉनिक्स के साथ भी यह रोज़ उठाने लायक हल्की रहती है।" },
+        { q: "चार्ज होने में कितना समय लगता है और कितना चलती है?",
+          a: "चार्ज होने में लगभग 18–20 मिनट लगते हैं, और एक चार्ज सामान्य उपयोग में लगभग 7 दिन चलता है। ये आँकड़े हमारे अपने परीक्षण से हैं।" },
+        { q: "क्या इसमें सच में संगीत चलता है?",
+          a: "जी हाँ। छड़ी में ब्लूटूथ स्पीकर लगा है, इसलिए फ़ोन जोड़कर चलते या बैठते समय संगीत और ऑडियो सुना जा सकता है।" },
+        { q: "क्या इससे फ़ोन चार्ज हो सकता है?",
+          a: "जी हाँ। छड़ी में यूएसबी आउटपुट है, जिससे घर से बाहर रहते हुए भी फ़ोन चार्ज किया जा सकता है।" },
+        { q: "क्या रात में इस्तेमाल करना सुरक्षित है?",
+          a: "रिचार्जेबल एलईडी लाइट आगे का रास्ता दिखाती है, और रिफ़्लेक्टिव / रेडियम स्ट्रिप से उपयोगकर्ता दूर से ही वाहनों को नज़र आ जाते हैं।" },
+        { q: "भुगतान कैसे करना है?",
+          a: "अभी कैश ऑन डिलीवरी उपलब्ध है — ऑर्डर करते समय कुछ नहीं देना, सामान मिलने पर डिलीवरी एजेंट को नक़द भुगतान करें। ऑनलाइन भुगतान जल्द आ रहा है।" },
+        { q: "डिलीवरी कितने दिन में आएगी?",
+          a: "ज़्यादातर पिन कोड पर 3–6 कार्य दिवस। ऑर्डर आते ही हम पुष्टि के लिए आपको फ़ोन करते हैं।" },
       ],
     },
   };
@@ -286,56 +230,19 @@ export async function seedData() {
     await Review.insertMany(
       [
         {
-          name: "Rakesh Sharma", city: "Jaipur", rating: 5,
-          title: "The best gift for my father",
-          body: "My father is 72. He used to be afraid of walking. Now he goes to the park himself every morning. The torch is very useful at night. The quality came out better than I expected.",
-          titleHi: "पिताजी के लिए सबसे अच्छा उपहार",
-          bodyHi: "पिताजी 72 के हैं, पहले चलने में डर लगता था। अब वे ख़ुद सुबह पार्क तक जाते हैं। टॉर्च वाली ख़ूबी रात में बहुत काम आती है। गुणवत्ता उम्मीद से अच्छी निकली।",
-          isApproved: true, isFeatured: true,
-        },
-        {
-          name: "Sunita Verma", city: "Lucknow", rating: 5,
-          title: "The SOS button gave us peace of mind",
-          body: "My mother is home alone during the day. Knowing the SOS alarm is there keeps us at ease. She slipped in the bathroom once, sounded the alarm, and the neighbours came at once.",
-          titleHi: "एसओएस बटन ने भरोसा दिया",
-          bodyHi: "माँ घर पर दिन में अकेली होती हैं। एसओएस अलार्म होने से हमें तसल्ली रहती है। एक बार बाथरूम में फिसली थीं, अलार्म बजाया और पड़ोसी तुरंत आ गए।",
-          isApproved: true, isFeatured: true,
-        },
-        {
-          name: "Mohan Lal Gupta", city: "Indore", rating: 4,
-          title: "Strong and light",
-          body: "I am 75. The stick is light so my hand does not tire. I set the height to suit me. If only the torch were a little brighter, I would give it 5 stars.",
-          titleHi: "मज़बूत और हल्की",
-          bodyHi: "मैं 75 साल का हूँ। छड़ी हल्की है इसलिए हाथ नहीं थकता। ऊँचाई अपने हिसाब से सेट कर ली। बस टॉर्च थोड़ी और तेज़ होती तो 5 स्टार देता।",
+          name: "Verified user",
+          city: "Churu, Rajasthan",
+          rating: 5,
+          title: "No longer dependent on others",
+          body: "Now I don't have to depend on someone everywhere I go.",
+          titleHi: "अब किसी पर निर्भर नहीं",
+          bodyHi: "अब मुझे हर जगह किसी पर निर्भर रहने की जरूरत नहीं पड़ती।",
           isApproved: true,
-        },
-        {
-          name: "Priya Nair", city: "Kochi", rating: 5,
-          title: "Cash on Delivery built the trust",
-          body: "I was hesitant about ordering online, but since it was COD I went ahead. Delivery arrived in 4 days and the packing was good. My grandmother loves it.",
-          titleHi: "कैश ऑन डिलीवरी की वजह से भरोसा हुआ",
-          bodyHi: "ऑनलाइन ऑर्डर करने में झिझक थी, पर कैश ऑन डिलीवरी था तो मँगवा ली। डिलीवरी 4 दिन में आ गई, पैकिंग अच्छी थी। दादी को बहुत पसंद आई।",
-          isApproved: true,
-        },
-        {
-          name: "Amarjeet Singh", city: "Ludhiana", rating: 5,
-          title: "Excellent customer support",
-          body: "I was confused about adjusting the height. I messaged on WhatsApp and they sent a video within 10 minutes. I did not expect support like this.",
-          titleHi: "ग्राहक सहायता बहुत अच्छी",
-          bodyHi: "ऊँचाई समायोजित करने में उलझन थी, व्हाट्सऐप पर संदेश भेजा तो 10 मिनट में वीडियो भेज दी। ऐसी सहायता की उम्मीद नहीं थी।",
-          isApproved: true,
-        },
-        {
-          name: "Geeta Devi", city: "Patna", rating: 4,
-          title: "A good product",
-          body: "It does not slip even in the rain. The base is quite strong. I bought them for all the elders at home.",
-          titleHi: "अच्छी चीज़ है",
-          bodyHi: "बारिश में भी फिसलती नहीं है। आधार काफ़ी मज़बूत है। घर के सभी बुज़ुर्गों के लिए ले ली।",
-          isApproved: true,
+          isFeatured: true,
         },
       ].map((r) => ({ ...r, product: product._id }))
     );
-    console.log("\u2713 6 sample reviews added in both languages (edit or remove them from the admin panel)");
+    console.log("\u2713 1 user testimonial added (add real customer reviews from the admin panel)");
   } else {
     console.log(`\u2022 ${existing} reviews already exist`);
   }

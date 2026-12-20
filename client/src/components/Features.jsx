@@ -4,8 +4,16 @@ import { useSite } from "../context/SiteContext";
 import { useLang } from "../context/LanguageContext";
 
 const iconMap = {
+  seat: Icons.Armchair,
+  light: Icons.Lightbulb,
+  reflective: Icons.Eye,
+  speaker: Icons.Volume2,
+  charging: Icons.Zap,
+  aluminium: Icons.Feather,
+  portable: Icons.Briefcase,
+  mobility: Icons.PersonStanding,
+  // purane/extra icons
   flashlight: Icons.Flashlight,
-  siren: Icons.Siren,
   shield: Icons.ShieldCheck,
   ruler: Icons.Ruler,
   feather: Icons.Feather,

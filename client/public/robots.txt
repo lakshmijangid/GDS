@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /checkout
 Disallow: /order-success
 
-Sitemap: https://gajjudigitalstick.com/sitemap.xml
+Sitemap: https://gajjudigitalstick.vercel.app/sitemap.xml
