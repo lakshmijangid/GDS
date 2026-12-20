@@ -5,6 +5,7 @@ import { Loader2, LogIn, Eye, EyeOff } from "lucide-react";
 import { useAdminAuth } from "../../context/AdminAuth";
 import ThemeToggle from "../../components/ThemeToggle";
 import LanguageToggle from "../../components/LanguageToggle";
+import Logo from "../../components/Logo";
 import { useLang } from "../../context/LanguageContext";
 
 export default function AdminLogin() {
@@ -56,14 +57,8 @@ export default function AdminLogin() {
         className="relative w-full max-w-sm"
       >
         <div className="mb-8 text-center">
-          <span className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-on-ink text-fg">
-            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M8 4h4a4 4 0 0 1 4 4v12" />
-              <circle cx="16" cy="6" r="1.4" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
-          <h1 className="text-2xl text-on-ink">{t("admin.panel")}</h1>
-          <p className="mt-1.5 text-sm text-on-ink/50">Gajju Digital Stick</p>
+          <Logo variant="full" tone="light" className="mx-auto mb-6 h-32 w-auto" />
+          <h1 className="text-xl text-on-ink">{t("admin.panel")}</h1>
         </div>
 
         <form onSubmit={submit} className="rounded-3xl border border-on-ink/10 bg-on-ink/5 p-7 backdrop-blur-xl">

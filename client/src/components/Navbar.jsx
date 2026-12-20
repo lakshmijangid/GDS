@@ -5,6 +5,7 @@ import { Menu, X, Phone, PackageSearch } from "lucide-react";
 import { useSite } from "../context/SiteContext";
 import { useLang } from "../context/LanguageContext";
 import ThemeToggle from "./ThemeToggle";
+import { LogoLink } from "./Logo";
 import LanguageToggle from "./LanguageToggle";
 
 const linkDefs = [
@@ -47,17 +48,10 @@ export default function Navbar() {
         }`}
       >
         <nav className="container-x flex items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to="/" className="group flex items-center gap-2.5" aria-label={t("nav.home")}>
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-navy-700 to-navy-950 text-gold-light shadow-sm ring-1 ring-gold/30 transition-transform duration-500 group-hover:rotate-6">
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M8 4h4a4 4 0 0 1 4 4v12" />
-                <circle cx="16" cy="6" r="1.4" fill="currentColor" stroke="none" />
-              </svg>
-            </span>
-            <span className="font-display text-lg font-semibold leading-none tracking-tight">
-              Gajju<span className="text-gold-deep">.</span>
-            </span>
-          </Link>
+          <LogoLink
+            variant="horizontal"
+            className="h-8 w-auto sm:h-9"
+          />
 
           <div className="hidden items-center gap-8 lg:flex">
             {links.map((l) => (

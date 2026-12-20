@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, Instagram, Facebook, Youtube } from "lucide-react";
 import { useSite } from "../context/SiteContext";
 import { useLang } from "../context/LanguageContext";
+import Logo from "./Logo";
 
 export default function Footer() {
   const { settings, product } = useSite();
@@ -15,17 +16,7 @@ export default function Footer() {
       <div className="container-x relative px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-on-ink text-fg">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="M8 4h4a4 4 0 0 1 4 4v12" />
-                  <circle cx="16" cy="6" r="1.4" fill="currentColor" stroke="none" />
-                </svg>
-              </span>
-              <span className="font-display text-xl font-semibold">
-                {settings?.brandName || "Gajju Digital Stick"}
-              </span>
-            </div>
+            <Logo variant="full" tone="light" className="mb-5 h-28 w-auto" />
             <p className="max-w-sm text-sm leading-relaxed text-on-ink/60">
               {product?.tagline ? `${product.tagline} — ` : ""}{t("footer.tagline")}
             </p>
