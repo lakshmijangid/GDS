@@ -22,8 +22,8 @@ export default function FloatingActions() {
 
   const waText = encodeURIComponent(
     lang === "hi"
-      ? `नमस्ते! मुझे ${product?.name || "Gajju Digital Stick"} के बारे में जानकारी चाहिए।`
-      : `Hello! I would like to know more about the ${product?.name || "Gajju Digital Stick"}.`
+      ? `नमस्ते! मुझे ${product?.name || "GAJUU Digital Stick"} के बारे में जानकारी चाहिए।`
+      : `Hello! I would like to know more about the ${product?.name || "GAJUU Digital Stick"}.`
   );
 
   return (

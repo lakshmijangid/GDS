@@ -27,16 +27,28 @@ export default function SmoothScroll({ enabled = true }) {
     };
     rafId = requestAnimationFrame(raf);
 
-    // Anchor links ko Lenis se scroll karwayein
+    // Anchor links ko Lenis se scroll karwayein.
+    // Navbar "/#features" jaise links deta hai, isliye path+hash dono handle karte hain.
     const onClick = (e) => {
-      const a = e.target.closest?.('a[href^="#"]');
-      if (!a) return;
-      const id = a.getAttribute("href");
-      if (!id || id === "#") return;
-      const el = document.querySelector(id);
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      const a = e.target.closest?.("a[href]");
+      if (!a || a.target === "_blank") return;
+
+      const href = a.getAttribute("href") || "";
+      const hashAt = href.indexOf("#");
+      if (hashAt < 0) return;
+
+      const hash = href.slice(hashAt);
+      if (hash.length < 2) return;
+
+      // Doosre page ka anchor ho to router ko navigate karne dein
+      const path = href.slice(0, hashAt);
+      if (path && path !== window.location.pathname) return;
+
+      const el = document.querySelector(hash);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: -80 });
+      lenis.scrollTo(el, { offset: -96 });
     };
     document.addEventListener("click", onClick);
 

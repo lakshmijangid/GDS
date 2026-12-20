@@ -93,6 +93,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     color-scheme: light;
   }
   html.dark { color-scheme: dark; }
@@ -250,6 +251,22 @@
     @apply backdrop-blur-xl;
     background: color-mix(in oklab, var(--color-bg) 78%, transparent);
     border-bottom: 1px solid color-mix(in oklab, var(--color-fg) 8%, transparent);
+  }
+
+  /* Floating navbar — scroll hone par glass pill ban jaata hai */
+  .navbar-pill {
+    @apply backdrop-blur-xl;
+    background: color-mix(in oklab, var(--color-bg) 74%, transparent);
+    border-color: color-mix(in oklab, var(--color-fg) 10%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--color-on-ink) 55%, transparent) inset,
+      0 14px 38px -18px color-mix(in oklab, var(--color-ink) 60%, transparent);
+  }
+  html.dark .navbar-pill {
+    background: color-mix(in oklab, var(--color-bg) 72%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--color-fg) 10%, transparent) inset,
+      0 16px 40px -18px rgb(0 0 0 / 0.65);
   }
 
   /* ---------- Form fields ---------- */

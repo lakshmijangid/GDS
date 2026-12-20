@@ -1,7 +1,7 @@
 // English — default language
 export default {
   common: {
-    brand: "Gajju Digital Stick",
+    brand: "GAJUU Digital Stick",
     loading: "Loading…",
     sending: "Sending…",
     saving: "Saving…",
@@ -43,7 +43,7 @@ export default {
     menu: "Menu",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    home: "Gajju Digital Stick home",
+    home: "GAJUU Digital Stick home",
   },
 
   hero: {

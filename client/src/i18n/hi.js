@@ -1,7 +1,7 @@
-// हिंदी — ब्रांड नाम "Gajju Digital Stick" जानबूझकर अंग्रेज़ी में रखा गया है
+// हिंदी — ब्रांड नाम "GAJUU Digital Stick" जानबूझकर अंग्रेज़ी में रखा गया है
 export default {
   common: {
-    brand: "Gajju Digital Stick",
+    brand: "GAJUU Digital Stick",
     loading: "लोड हो रहा है…",
     sending: "भेजा जा रहा है…",
     saving: "सहेजा जा रहा है…",
@@ -43,7 +43,7 @@ export default {
     menu: "मेन्यू",
     openMenu: "मेन्यू खोलें",
     closeMenu: "मेन्यू बंद करें",
-    home: "Gajju Digital Stick — मुख्य पृष्ठ",
+    home: "GAJUU Digital Stick — मुख्य पृष्ठ",
   },
 
   hero: {
