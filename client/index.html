@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f8fc" />
+
+    <title>Gajju Digital Stick — Buzurgon ke liye Smart Walking Stick</title>
+    <meta
+      name="description"
+      content="Gajju Digital Stick — LED torch, SOS emergency alarm, anti-slip base aur adjustable height ke saath buzurgon ke liye banayi gayi smart walking stick. Cash on Delivery, 7 din return, 1 saal warranty."
+    />
+    <link rel="canonical" href="https://gajjudigitalstick.com/" />
+
+    <meta property="og:type" content="product" />
+    <meta property="og:title" content="Gajju Digital Stick — Har kadam par bharosa" />
+    <meta
+      property="og:description"
+      content="Buzurgon ke liye smart walking stick: LED torch, SOS alarm, anti-slip base. Cash on Delivery available."
+    />
+    <meta property="og:image" content="/images/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Gajju Digital Stick",
+        "description": "Buzurgon ke liye smart walking stick with LED torch, SOS alarm, anti-slip base and adjustable height.",
+        "brand": { "@type": "Brand", "name": "Gajju Digital Stick" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": "2499",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "6"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script>
+      // Theme ko paint se PEHLE set karein — warna ek flash dikhta hai
+      (function () {
+        try {
+          var t = localStorage.getItem("gds_theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          if (t === "dark") document.documentElement.classList.add("dark");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "dark" ? "#060c18" : "#f6f8fc");
+
+          var l = localStorage.getItem("gds_lang");
+          if (l !== "hi") l = "en";
+          document.documentElement.setAttribute("lang", l);
+          if (l === "hi") document.documentElement.classList.add("lang-hi");
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

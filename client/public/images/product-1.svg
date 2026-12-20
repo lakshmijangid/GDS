@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0e1e39"/><stop offset="30%" stop-color="#4a72b4"/>
+      <stop offset="55%" stop-color="#1c3a6b"/><stop offset="100%" stop-color="#0a1428"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c3a6b"/><stop offset="48%" stop-color="#0a1428"/>
+      <stop offset="100%" stop-color="#142b50"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9cb77"/><stop offset="100%" stop-color="#96761a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- handle -->
+  <path d="M130 70 h70 a34 34 0 0 1 34 34 v26" fill="none" stroke="url(#grip)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M130 62 h66 a26 26 0 0 1 26 26" fill="none" stroke="#7f9fd3" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- LED torch -->
+  <circle cx="128" cy="70" r="10" fill="url(#gold)"/>
+  <circle cx="128" cy="70" r="5" fill="#fffaf0"/>
+
+  <!-- SOS button -->
+  <circle cx="196" cy="58" r="7.5" fill="#c0392b"/>
+  <circle cx="196" cy="58" r="3.2" fill="#f0a79c"/>
+
+  <!-- brass collar -->
+  <rect x="221" y="128" width="26" height="14" rx="3.5" fill="url(#gold)"/>
+
+  <!-- shaft -->
+  <rect x="226" y="141" width="16" height="199" fill="url(#shaft)"/>
+  <rect x="229" y="141" width="3" height="199" fill="#7f9fd3" opacity="0.5"/>
+
+  <!-- adjust collar -->
+  <rect x="219" y="340" width="30" height="17" rx="4.5" fill="url(#gold)"/>
+  <circle cx="234" cy="348" r="3.8" fill="#0a1428"/>
+
+  <!-- lower shaft + height holes -->
+  <rect x="228" y="357" width="12" height="95" fill="url(#shaft)"/>
+  <g fill="#060c18" opacity="0.8">
+    <circle cx="234" cy="373" r="2.3"/><circle cx="234" cy="387" r="2.3"/>
+    <circle cx="234" cy="401" r="2.3"/><circle cx="234" cy="415" r="2.3"/>
+  </g>
+
+  <!-- anti-slip base -->
+  <path d="M212 452 h44 l10 26 a6 6 0 0 1 -6 8 h-52 a6 6 0 0 1 -6 -8 z" fill="#0a1428"/>
+  <rect x="204" y="478" width="60" height="9" rx="4.5" fill="#1c3a6b"/>
+  <ellipse cx="234" cy="492" rx="56" ry="7" fill="#0a1428" opacity="0.12"/>
+</svg>

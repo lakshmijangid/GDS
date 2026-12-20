@@ -1,0 +1,23 @@
+# Render.com blueprint — Dashboard mein "New > Blueprint" se deploy kar sakte hain
+services:
+  - type: web
+    name: gds-api
+    runtime: node
+    plan: free            # launch ke baad "starter" kar dein (free tier so jaata hai)
+    rootDir: server
+    buildCommand: npm install --omit=dev   # dev-only in-memory MongoDB download skip ho jaata hai
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false       # Render dashboard mein daalein (secret)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false       # apni live site ka URL
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
