@@ -48,17 +48,14 @@ export default function Navbar() {
         }`}
       >
         <nav className="container-x flex items-center justify-between gap-4 px-5 sm:px-8">
-          <LogoLink
-            variant="horizontal"
-            className="h-8 w-auto sm:h-9"
-          />
+          <LogoLink variant="nav" className="h-7 sm:h-8" />
 
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-7 lg:flex">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="relative text-[15px] text-fg-muted transition-colors hover:text-fg
+                className="relative whitespace-nowrap text-[15px] text-fg-muted transition-colors hover:text-fg
                            after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0
                            after:bg-gold after:transition-all after:duration-300 hover:after:w-full"
               >
@@ -74,8 +71,8 @@ export default function Navbar() {
 
             <Link
               to="/track"
-              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm text-fg-muted
-                         transition-colors hover:bg-surface hover:text-fg sm:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm
+                         text-fg-muted transition-colors hover:bg-surface hover:text-fg lg:inline-flex"
             >
               <PackageSearch size={16} /> {t("nav.track")}
             </Link>
@@ -83,8 +80,8 @@ export default function Navbar() {
             {settings?.phone && (
               <a
                 href={`tel:${settings.phone}`}
-                className="hidden items-center gap-2 rounded-full border border-fg/15 px-4 py-2.5
-                           text-sm font-medium transition-all hover:border-fg hover:bg-surface md:inline-flex"
+                className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-fg/15 px-4
+                           py-2.5 text-sm font-medium transition-all hover:border-fg hover:bg-surface xl:inline-flex"
               >
                 <Phone size={15} className="text-gold-ui" /> {settings.phone}
               </a>
