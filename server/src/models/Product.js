@@ -30,6 +30,11 @@ const productSchema = new mongoose.Schema(
         {
           url: { type: String, required: true },
           alt: { type: String, default: "" },
+          altHi: { type: String, default: "" },
+          // Cloudinary se aayi photo ke liye — delete karte waqt chahiye
+          publicId: { type: String, default: "" },
+          width: { type: Number, default: 0 },
+          height: { type: Number, default: 0 },
         },
       ],
       default: [],

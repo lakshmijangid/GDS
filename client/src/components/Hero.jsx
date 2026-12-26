@@ -198,8 +198,8 @@ export default function Hero() {
                 transition={{ duration: 0.7, delay: 1.05, ease }}
                 className="absolute bottom-[16%] right-0 card hidden px-4 py-3 sm:block"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">{t("hero.chipSosTitle")}</p>
-                <p className="text-sm text-fg-muted">{t("hero.chipSosText")}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">{t("hero.chipSeatTitle")}</p>
+                <p className="text-sm text-fg-muted">{t("hero.chipSeatText")}</p>
               </motion.div>
             </>
           )}

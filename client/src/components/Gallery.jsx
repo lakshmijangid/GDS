@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import Reveal from "./Reveal";
 import { useSite } from "../context/SiteContext";
 import { useLang } from "../context/LanguageContext";
+import Lightbox from "./Lightbox";
 
 export default function Gallery() {
   const { product } = useSite();
   const { t } = useLang();
   const [active, setActive] = useState(0);
   const [dir, setDir] = useState(1);
+  const [zoom, setZoom] = useState(false);
 
   const images = product?.images || [];
   if (!images.length) return null;
@@ -58,10 +60,20 @@ export default function Gallery() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: dir * -40 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0 h-full w-full object-contain p-10"
+                className="absolute inset-0 h-full w-full cursor-zoom-in object-contain p-10"
                 loading="lazy"
+                onClick={() => setZoom(true)}
               />
             </AnimatePresence>
+
+            <button
+              onClick={() => setZoom(true)}
+              aria-label={t("gallery.photo", { n: active + 1 })}
+              className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full
+                         bg-navy-900/70 text-on-ink backdrop-blur-sm transition-colors hover:bg-navy-900"
+            >
+              <Expand size={17} />
+            </button>
 
             {images.length > 1 && (
               <>
@@ -101,6 +113,13 @@ export default function Gallery() {
           )}
         </Reveal>
       </div>
+
+      <Lightbox
+        photos={zoom ? images.map((im) => ({ url: im.url, alt: im.alt || product.name })) : []}
+        index={active}
+        onIndex={setActive}
+        onClose={() => setZoom(false)}
+      />
     </section>
   );
 }

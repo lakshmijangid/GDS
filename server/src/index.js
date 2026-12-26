@@ -10,6 +10,7 @@ import { msg, langOf } from "./utils/messages.js";
 
 import publicRoutes from "./routes/public.js";
 import orderRoutes from "./routes/orders.js";
+import reviewRoutes from "./routes/reviews.js";
 import authRoutes from "./routes/auth.js";
 import adminRoutes from "./routes/admin.js";
 
@@ -66,6 +67,7 @@ app.get("/api/health", (req, res) =>
 
 app.use("/api", publicRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/reviews", reviewRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 

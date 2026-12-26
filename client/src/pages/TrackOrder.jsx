@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, Search, Loader2, Package, CheckCircle2,
-  Truck, PackageCheck, XCircle, Clock,
+  Truck, PackageCheck, XCircle, Clock, PenLine,
 } from "lucide-react";
 import { api, inr, dateIN } from "../lib/api";
 import { useSite } from "../context/SiteContext";
 import { useLang } from "../context/LanguageContext";
+import WriteReview from "../components/WriteReview";
 
 const FLOW = [
   { key: "placed", tKey: "track.s1", icon: Clock },
@@ -25,6 +26,7 @@ export default function TrackOrder() {
   const [order, setOrder] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [writing, setWriting] = useState(false);
 
   const search = async (e) => {
     e.preventDefault();
@@ -179,6 +181,20 @@ export default function TrackOrder() {
                 </div>
               )}
 
+              {order.status === "delivered" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-6 flex flex-col gap-3 rounded-2xl bg-gold/8 p-5 ring-1 ring-gold/20 sm:flex-row sm:items-center"
+                >
+                  <p className="flex-1 text-sm text-fg-muted">{t("track.reviewPrompt")}</p>
+                  <button onClick={() => setWriting(true)} className="btn-gold !min-h-11 shrink-0 text-sm">
+                    <PenLine size={16} /> {t("track.writeReview")}
+                  </button>
+                </motion.div>
+              )}
+
               <div className="mt-6 border-t border-fg/8 pt-5">
                 {order.items?.map((it, i) => (
                   <p key={i} className="text-sm">
@@ -192,6 +208,12 @@ export default function TrackOrder() {
           )}
         </AnimatePresence>
       </div>
+
+      <WriteReview
+        open={writing}
+        onClose={() => setWriting(false)}
+        prefill={{ orderNumber: order?.orderNumber || orderNumber.trim(), phone: phone.trim() }}
+      />
     </div>
   );
 }

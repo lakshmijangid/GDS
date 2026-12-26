@@ -85,6 +85,65 @@ const MESSAGES = {
     hi: "मिल गया! हम जल्द ही आपको कॉल करेंगे।",
   },
   enquiryNotFound: { en: "Enquiry not found", hi: "पूछताछ नहीं मिली" },
+
+  // --- review ecosystem ---
+  reviewPending: {
+    en: "Thank you! Your review will appear on the site after we check it.",
+    hi: "धन्यवाद! जाँच के बाद आपकी समीक्षा साइट पर दिखाई देगी।",
+  },
+  reviewLive: {
+    en: "Thank you! Your review is now live on the site.",
+    hi: "धन्यवाद! आपकी समीक्षा अब साइट पर दिख रही है।",
+  },
+  reviewBodyShort: {
+    en: "Please write at least 10 characters",
+    hi: "कृपया कम से कम 10 अक्षर लिखें",
+  },
+  orderNotDelivered: {
+    en: "You can write a review once the order is delivered",
+    hi: "ऑर्डर डिलीवर होने के बाद आप समीक्षा लिख सकते हैं",
+  },
+  orderAlreadyReviewed: {
+    en: "A review has already been written for this order",
+    hi: "इस ऑर्डर के लिए समीक्षा पहले ही लिखी जा चुकी है",
+  },
+  orderVerified: {
+    en: "Order verified — you are a verified buyer",
+    hi: "ऑर्डर जाँच लिया गया — आप सत्यापित ख़रीदार हैं",
+  },
+  reviewTokenBad: {
+    en: "This verification has expired. Please check your order number again.",
+    hi: "यह जाँच समाप्त हो गई है। कृपया अपना ऑर्डर नंबर दोबारा जाँचें।",
+  },
+  thanksForVote: { en: "Thanks for the feedback", hi: "प्रतिक्रिया के लिए धन्यवाद" },
+  alreadyVoted: { en: "You have already voted on this review", hi: "आप इस समीक्षा पर पहले ही वोट कर चुके हैं" },
+  reviewReported: {
+    en: "Reported. We will take a look.",
+    hi: "रिपोर्ट मिल गई। हम देख लेंगे।",
+  },
+  replySaved: { en: "Reply saved", hi: "जवाब सेव हो गया" },
+
+  // --- image uploads ---
+  uploadsOff: {
+    en: "Image uploads are not set up yet. Add the Cloudinary keys on the server.",
+    hi: "इमेज अपलोड अभी चालू नहीं है। सर्वर पर Cloudinary की keys डालें।",
+  },
+  noFiles: { en: "No image was selected", hi: "कोई इमेज नहीं चुनी गई" },
+  badImageType: {
+    en: "Only JPG, PNG, WebP, AVIF or HEIC images are allowed",
+    hi: "केवल JPG, PNG, WebP, AVIF या HEIC इमेज चलेंगी",
+  },
+  imageTooBig: {
+    en: "Each image must be under {mb} MB",
+    hi: "हर इमेज {mb} MB से छोटी होनी चाहिए",
+  },
+  tooManyImages: { en: "Too many images at once", hi: "एक साथ बहुत ज़्यादा इमेज" },
+  uploadFailed: {
+    en: "The image could not be uploaded. Please try again.",
+    hi: "इमेज अपलोड नहीं हो सकी। कृपया दोबारा कोशिश करें।",
+  },
+  uploadDone: { en: "Uploaded", hi: "अपलोड हो गई" },
+  imageDeleted: { en: "Image deleted", hi: "इमेज हटा दी गई" },
   deleted: { en: "Deleted", hi: "हटा दिया गया" },
   updated: { en: "Updated", hi: "अपडेट हो गया" },
 

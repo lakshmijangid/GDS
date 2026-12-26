@@ -8,6 +8,8 @@ import { requireAdmin } from "../middleware/auth.js";
 import { ah } from "../middleware/error.js";
 import { bad } from "../utils/validate.js";
 import { msg, langOf } from "../utils/messages.js";
+import { isCloudinaryReady, uploadBuffer, destroyImage, FOLDERS } from "../utils/cloudinary.js";
+import { productUpload, handleUpload } from "../middleware/upload.js";
 
 const router = Router();
 router.use(requireAdmin);
@@ -231,39 +233,156 @@ router.put(
   })
 );
 
+/* -------------------------------- UPLOADS ------------------------------- */
+
+/** Ek ya kai photos Cloudinary par. Admin panel ka uploader yahi call karta hai. */
+router.post(
+  "/uploads",
+  handleUpload(productUpload),
+  ah(async (req, res) => {
+    const lang = langOf(req);
+    if (!isCloudinaryReady()) return res.status(503).json({ message: msg("uploadsOff", lang) });
+
+    const files = req.files || [];
+    if (!files.length) throw bad(msg("noFiles", lang));
+
+    const folder = req.query.folder === "brand" ? FOLDERS.brand : FOLDERS.product;
+
+    try {
+      const images = await Promise.all(files.map((f) => uploadBuffer(f.buffer, { folder })));
+      res.status(201).json({ images, message: msg("uploadDone", lang) });
+    } catch (err) {
+      console.error("[admin/uploads]", err.message);
+      return res.status(502).json({ message: msg("uploadFailed", lang) });
+    }
+  })
+);
+
+/** Cloudinary se photo hatana. publicId mein slash hote hain, isliye query param. */
+router.delete(
+  "/uploads",
+  ah(async (req, res) => {
+    const lang = langOf(req);
+    const publicId = String(req.query.publicId || "").trim();
+    if (!publicId) throw bad(msg("noFiles", lang));
+    await destroyImage(publicId);
+    res.json({ message: msg("imageDeleted", lang) });
+  })
+);
+
+router.get(
+  "/uploads/status",
+  ah(async (req, res) => {
+    res.json({ ready: isCloudinaryReady() });
+  })
+);
+
 /* -------------------------------- REVIEWS ------------------------------- */
 
 router.get(
   "/reviews",
   ah(async (req, res) => {
+    const { status } = req.query;
     const filter = {};
-    if (req.query.status === "pending") filter.isApproved = false;
-    if (req.query.status === "approved") filter.isApproved = true;
-    const reviews = await Review.find(filter).sort({ createdAt: -1 }).limit(200).lean();
-    res.json({ reviews });
+    if (status === "pending") filter.isApproved = false;
+    if (status === "approved") filter.isApproved = true;
+    if (status === "verified") filter.isVerified = true;
+    if (status === "photos") filter["images.0"] = { $exists: true };
+    if (status === "reported") filter.reportCount = { $gt: 0 };
+
+    const [reviews, counts] = await Promise.all([
+      Review.find(filter).sort({ createdAt: -1 }).limit(300).lean(),
+      Promise.all([
+        Review.countDocuments({}),
+        Review.countDocuments({ isApproved: false }),
+        Review.countDocuments({ isApproved: true }),
+        Review.countDocuments({ isVerified: true }),
+        Review.countDocuments({ "images.0": { $exists: true } }),
+        Review.countDocuments({ reportCount: { $gt: 0 } }),
+      ]),
+    ]);
+
+    const [all, pending, approved, verified, photos, reported] = counts;
+    res.json({ reviews, counts: { all, pending, approved, verified, photos, reported } });
   })
 );
 
 router.patch(
   "/reviews/:id",
   ah(async (req, res) => {
-    const update = {};
-    if (req.body.isApproved !== undefined) update.isApproved = !!req.body.isApproved;
-    if (req.body.isFeatured !== undefined) update.isFeatured = !!req.body.isFeatured;
-    const review = await Review.findByIdAndUpdate(req.params.id, update, { new: true });
-    if (!review) throw Object.assign(new Error(msg("reviewNotFound", langOf(req))), { status: 404 });
-    res.json({ message: msg("reviewUpdated", langOf(req)), review });
+    const lang = langOf(req);
+    const review = await Review.findById(req.params.id);
+    if (!review) throw Object.assign(new Error(msg("reviewNotFound", lang)), { status: 404 });
+
+    const b = req.body;
+    if (b.isApproved !== undefined) review.isApproved = !!b.isApproved;
+    if (b.isFeatured !== undefined) review.isFeatured = !!b.isFeatured;
+    if (b.isVerified !== undefined) review.isVerified = !!b.isVerified;
+    if (b.rejectedReason !== undefined) review.rejectedReason = String(b.rejectedReason).slice(0, 300);
+    if (b.titleHi !== undefined) review.titleHi = String(b.titleHi).slice(0, 100);
+    if (b.bodyHi !== undefined) review.bodyHi = String(b.bodyHi).slice(0, 1500);
+    if (b.clearReports) {
+      review.reportCount = 0;
+      review.reporters = [];
+    }
+
+    if (b.reply !== undefined) {
+      const text = String(b.reply?.text ?? b.reply ?? "").slice(0, 800);
+      if (text.trim()) {
+        review.reply = {
+          text,
+          textHi: String(b.reply?.textHi || review.reply?.textHi || "").slice(0, 800),
+          at: new Date(),
+        };
+      } else {
+        review.reply = { text: "", textHi: "", at: undefined };
+      }
+    }
+
+    await review.save();
+    res.json({ message: msg(b.reply !== undefined ? "replySaved" : "reviewUpdated", lang), review });
+  })
+);
+
+/** Ek saath kai reviews approve/hide/delete. */
+router.post(
+  "/reviews/bulk",
+  ah(async (req, res) => {
+    const lang = langOf(req);
+    const ids = (Array.isArray(req.body.ids) ? req.body.ids : []).slice(0, 300);
+    const action = req.body.action;
+    if (!ids.length) throw bad(msg("notFound", lang));
+
+    if (action === "approve") await Review.updateMany({ _id: { $in: ids } }, { isApproved: true });
+    else if (action === "hide") await Review.updateMany({ _id: { $in: ids } }, { isApproved: false });
+    else if (action === "delete") {
+      const rows = await Review.find({ _id: { $in: ids } }).select("images").lean();
+      for (const r of rows) {
+        for (const img of r.images || []) await destroyImage(img.publicId);
+      }
+      await Review.deleteMany({ _id: { $in: ids } });
+    } else throw bad(msg("badStatus", lang));
+
+    res.json({ message: msg("reviewUpdated", lang), count: ids.length });
   })
 );
 
 router.post(
   "/reviews",
   ah(async (req, res) => {
-    const { name, city, rating, title, body, isApproved = true } = req.body;
+    const { name, city, rating, title, body, images, isApproved = true, isVerified = false } = req.body;
     if (!name || !body || !rating) throw bad(msg("reviewFieldsRequired", langOf(req)));
     const product = await Product.findOne({ isActive: true }).select("_id");
     const review = await Review.create({
-      product: product?._id, name, city, rating: Number(rating), title, body, isApproved,
+      product: product?._id,
+      name,
+      city,
+      rating: Number(rating),
+      title,
+      body,
+      images: Array.isArray(images) ? images.slice(0, 4) : [],
+      isApproved: !!isApproved,
+      isVerified: !!isVerified,
     });
     res.status(201).json({ message: msg("reviewAdded", langOf(req)), review });
   })
@@ -272,6 +391,9 @@ router.post(
 router.delete(
   "/reviews/:id",
   ah(async (req, res) => {
+    const review = await Review.findById(req.params.id).lean();
+    // Review ke saath uski photos bhi Cloudinary se hata dete hain
+    for (const img of review?.images || []) await destroyImage(img.publicId);
     await Review.findByIdAndDelete(req.params.id);
     res.json({ message: msg("reviewDeleted", langOf(req)) });
   })

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Plus, Trash2, Save, Loader2, Languages } from "lucide-react";
 import { api, inr } from "../../lib/api";
 import { PageHead, Panel, Spinner } from "../../components/admin/ui";
+import ImageUploader from "../../components/admin/ImageUploader";
 import { useToast } from "../../components/Toast";
 import { useLang } from "../../context/LanguageContext";
 
@@ -199,42 +200,18 @@ export default function ProductEditor() {
           </div>
         </Panel>
 
-        {/* Images */}
-        {!hindi && <Panel
-          title={t("admin.product.photos")}
-          action={
-            <button onClick={() => setPlain("images", [...(p.images || []), { url: "", alt: "" }])}
-                    className="flex items-center gap-1.5 text-sm text-gold-deep hover:underline">
-              <Plus size={15} /> {t("admin.product.addPhoto")}
-            </button>
-          }
-        >
-          <div className="space-y-3 p-5">
-            <p className="rounded-xl bg-surface px-4 py-3 text-xs leading-relaxed text-fg-muted">
-              {t("admin.product.photoHelp", {
-                folder: "client/public/images/",
-                path: "/images/photo.jpg",
-              })}
-            </p>
-            {(p.images || []).map((img, i) => (
-              <div key={i} className="flex gap-3 rounded-2xl border border-fg/8 bg-surface/40 p-3">
-                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-navy-50 dark:bg-navy-100">
-                  {img.url && <img src={img.url} alt="" className="h-full w-full object-contain p-1" />}
-                </div>
-                <div className="grid flex-1 gap-2 sm:grid-cols-2">
-                  <input className="field !min-h-11 !py-2" value={img.url} placeholder="/images/product-1.jpg"
-                         onChange={(e) => setPlain("images", p.images.map((it, j) => j === i ? { ...it, url: e.target.value } : it))} />
-                  <input className="field !min-h-11 !py-2" value={img.alt || ""} placeholder={t("admin.product.photoAlt")}
-                         onChange={(e) => setPlain("images", p.images.map((it, j) => j === i ? { ...it, alt: e.target.value } : it))} />
-                </div>
-                <button onClick={() => setPlain("images", p.images.filter((_, j) => j !== i))} aria-label={t("common.remove")}
-                        className="grid h-11 w-11 shrink-0 place-items-center self-center rounded-xl border border-fg/12 text-fg-muted transition-colors hover:border-danger hover:text-danger">
-                  <Trash2 size={16} />
-                </button>
-              </div>
-            ))}
-          </div>
-        </Panel>}
+        {/* Images — Cloudinary uploader */}
+        {!hindi && (
+          <Panel title={t("admin.product.photos")}>
+            <div className="p-5">
+              <ImageUploader
+                value={p.images || []}
+                onChange={(images) => setPlain("images", images)}
+                max={8}
+              />
+            </div>
+          </Panel>
+        )}
 
         {/* Highlights */}
         <ListEditor

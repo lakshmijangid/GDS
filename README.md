@@ -91,15 +91,48 @@ Default: `admin@gajjudigitalstick.com` / `Gajju@12345`
 
 ## Product ki photos kaise badlein
 
-Abhi placeholder SVG lage hain. Asli photos lagane ke liye:
+Admin panel → **Product** → Photos. Wahan se seedha phone ya laptop se photo
+upload ho jaati hai — Cloudinary par chali jaati hai, koi file copy karne ki
+zaroorat nahi.
 
-1. Photos `client/public/images/` folder mein rakhein (jaise `stick-1.jpg`)
-2. Admin panel → **Product** → Photos section mein URL `/images/stick-1.jpg` likhein
-3. Save karein
+- Drag-drop ya "Choose from device"
+- Pehli photo cover banti hai; ⭐ se koi bhi cover bana sakte hain, ↑↓ se kram badlein
+- Har photo ka alt text English aur Hindi dono mein (Google aur screen reader ke liye)
+- Delete karne par Cloudinary se bhi hat jaati hai
 
-Ya Cloudinary (free) par upload karke poora URL paste kar dein.
+Cloudinary apne aap photo ko `q_auto,f_auto` ke saath serve karta hai — phone par
+WebP/AVIF jaata hai, isliye alag se compress karne ki zaroorat nahi. Upload par
+har photo 1600px tak limit ho jaati hai.
 
-**Tip:** photos ko WebP mein convert karein aur 1200px se chhota rakhein — site tez chalegi.
+**Cloudinary set karna:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`,
+`CLOUDINARY_API_SECRET` — `server/.env` mein (aur Render ke Environment mein).
+Keys na hon to admin panel peela warning dikhata hai aur baaki site normal chalti
+rehti hai; tab bhi link daalne wala rasta khula rehta hai.
+
+---
+
+## Customer reviews
+
+Do raste hain:
+
+| | Verified buyer | Bina verify ke |
+|---|---|---|
+| Kaise | Order number + wahi phone number jo order mein tha | Seedha form |
+| Shart | Order **delivered** hona chahiye, ek order = ek review | Koi nahi |
+| Kab dikhta hai | Turant live | Admin ke approve karne ke baad |
+| Badge | ✅ Verified buyer | — |
+
+Delivered order wale ko **Track Order** page par hi "Write a review" ka button
+mil jaata hai, order pehle se bhara hua.
+
+Customer 4 photo tak laga sakta hai (Cloudinary par jaati hain). Site par:
+rating ka 5→1 breakdown, "With photos" aur "Verified buyers" filter, 4 tarah ki
+sorting, photo strip + full-screen lightbox, "Helpful" vote (ek IP = ek vote),
+report button, aur dukaan ka public jawab.
+
+Admin → **Reviews**: Pending / Live / Verified / With photos / Reported tabs,
+ek saath kai approve-hide-delete, public reply (English + Hindi), kisi bhi review
+ka Hindi anuvaad, aur verified badge haath se lagana/hatana.
 
 ---
 
@@ -107,8 +140,8 @@ Ya Cloudinary (free) par upload karke poora URL paste kar dein.
 
 - **Dashboard** — aaj ke orders, mahine ki sale, pending orders, 14 din ka chart, stock alert
 - **Orders** — saare orders, search (number/naam/phone/shehar/pincode), status filter, status update, courier + tracking ID, customer ko direct call/WhatsApp, address copy, **CSV download** (Shiprocket mein upload karne ke liye)
-- **Product** — naam, price, MRP, description, photos, highlights, features, specs, FAQ, colour variants aur har variant ka stock
-- **Reviews** — customer ke reviews approve/hide/feature karein, khud se review add karein
+- **Product** — naam, price, MRP, description, **Cloudinary photo upload** (drag-drop, reorder, cover, alt text), highlights, features, specs, FAQ, colour variants aur har variant ka stock
+- **Reviews** — tabs (pending/live/verified/photos/reported), bulk approve-hide-delete, customer ki photos, public reply (English + Hindi), Hindi anuvaad, verified badge, khud se review add karein
 - **Enquiries** — bulk/dealer enquiries, ek click par call ya WhatsApp
 - **Settings** — phone, WhatsApp, email, social links, delivery charge, COD charge, pincode serviceability, announcement bar, password change
 

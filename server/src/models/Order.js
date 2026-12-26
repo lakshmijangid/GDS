@@ -65,6 +65,9 @@ const orderSchema = new mongoose.Schema(
     trackingId: { type: String, default: "" },
     adminNote: { type: String, default: "" },
     customerNote: { type: String, default: "" },
+
+    // Ek order se ek hi review — dobara likhne par block karte hain.
+    reviewedAt: { type: Date },
   },
   { timestamps: true }
 );

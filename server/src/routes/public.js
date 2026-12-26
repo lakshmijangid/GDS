@@ -1,6 +1,6 @@
 import { Router } from "express";
 import Product from "../models/Product.js";
-import Review from "../models/Review.js";
+import Review, { publicReview } from "../models/Review.js";
 import Enquiry from "../models/Enquiry.js";
 import Settings from "../models/Settings.js";
 import { ah, } from "../middleware/error.js";
@@ -19,15 +19,40 @@ router.get(
     ]);
     if (!product) return res.status(404).json({ message: msg("noLiveProduct", langOf(req)) });
 
-    const reviews = await Review.find({ isApproved: true })
-      .sort({ isFeatured: -1, createdAt: -1 })
-      .limit(12)
-      .lean();
-
-    const agg = await Review.aggregate([
-      { $match: { isApproved: true } },
-      { $group: { _id: null, avg: { $avg: "$rating" }, count: { $sum: 1 } } },
+    // Pehla page + poora summary — page load par reviews turant dikh jaayein.
+    const [reviewRows, agg] = await Promise.all([
+      Review.find({ isApproved: true })
+        .sort({ isFeatured: -1, createdAt: -1 })
+        .limit(6)
+        .lean(),
+      Review.aggregate([
+        { $match: { isApproved: true } },
+        {
+          $group: {
+            _id: null,
+            avg: { $avg: "$rating" },
+            count: { $sum: 1 },
+            verified: { $sum: { $cond: ["$isVerified", 1, 0] } },
+            photos: { $sum: { $cond: [{ $gt: [{ $size: { $ifNull: ["$images", []] } }, 0] }, 1, 0] } },
+            r5: { $sum: { $cond: [{ $eq: ["$rating", 5] }, 1, 0] } },
+            r4: { $sum: { $cond: [{ $eq: ["$rating", 4] }, 1, 0] } },
+            r3: { $sum: { $cond: [{ $eq: ["$rating", 3] }, 1, 0] } },
+            r2: { $sum: { $cond: [{ $eq: ["$rating", 2] }, 1, 0] } },
+            r1: { $sum: { $cond: [{ $eq: ["$rating", 1] }, 1, 0] } },
+          },
+        },
+      ]),
     ]);
+
+    const a = agg[0];
+    const summary = {
+      avg: a?.avg ? Number(a.avg.toFixed(1)) : 0,
+      count: a?.count || 0,
+      verifiedCount: a?.verified || 0,
+      photoCount: a?.photos || 0,
+      distribution: { 5: a?.r5 || 0, 4: a?.r4 || 0, 3: a?.r3 || 0, 2: a?.r2 || 0, 1: a?.r1 || 0 },
+    };
+    const reviews = reviewRows.map(publicReview);
 
     res.json({
       product,
@@ -47,7 +72,8 @@ router.get(
         socials: settings.socials,
       },
       reviews,
-      rating: { avg: agg[0]?.avg ? Number(agg[0].avg.toFixed(1)) : 0, count: agg[0]?.count || 0 },
+      reviewSummary: summary,
+      rating: { avg: summary.avg, count: summary.count },
     });
   })
 );
@@ -74,33 +100,6 @@ router.post(
       etaDays: days,
       message: msg("deliveryAvailable", lang, { from: days, to: days + 2 }),
     });
-  })
-);
-
-/** Review submit (admin approve karega) */
-router.post(
-  "/reviews",
-  ah(async (req, res) => {
-    const lang = langOf(req);
-    const { name, city, rating, title, body } = req.body;
-    const { ok, fields } = checkRequired(req.body, ["name", "rating", "body"], msg("fieldRequired", lang));
-    if (!ok) throw Object.assign(bad(msg("formInvalid", lang)), { fields });
-
-    const r = Number(rating);
-    if (!(r >= 1 && r <= 5)) throw bad(msg("badRating", lang));
-
-    const product = await Product.findOne({ isActive: true }).select("_id");
-    await Review.create({
-      product: product?._id,
-      name: String(name).slice(0, 60),
-      city: String(city || "").slice(0, 60),
-      rating: r,
-      title: String(title || "").slice(0, 100),
-      body: String(body).slice(0, 1000),
-      isApproved: false,
-    });
-
-    res.status(201).json({ message: msg("reviewThanks", lang) });
   })
 );
 

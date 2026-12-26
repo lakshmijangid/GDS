@@ -76,22 +76,46 @@ git push -u origin main
    | Health Check Path | `/api/health` |
    | Instance Type | Free (baad mein Starter) |
 
-3. **Environment → Add Environment Variable** — ye 7 daalein:
+3. **Environment → Add Environment Variable** — ye 10 daalein:
 
    ```
-   NODE_ENV        = production
-   MONGO_URI       = <step 2 wala connection string>
-   JWT_SECRET      = <64 character ka random string>
-   CLIENT_URL      = https://gajjudigitalstick.com,https://www.gajjudigitalstick.com
-   ADMIN_EMAIL     = admin@gajjudigitalstick.com
-   ADMIN_PASSWORD  = <ek strong password>
-   PORT            = 5000
+   NODE_ENV                = production
+   MONGO_URI               = <step 2 wala connection string>
+   JWT_SECRET              = <64 character ka random string>
+   CLIENT_URL              = https://gajjudigitalstick.com,https://www.gajjudigitalstick.com
+   ADMIN_EMAIL             = admin@gajjudigitalstick.com
+   ADMIN_PASSWORD          = <ek strong password>
+   PORT                    = 5000
+   CLOUDINARY_CLOUD_NAME   = <Cloudinary dashboard se>
+   CLOUDINARY_API_KEY      = <Cloudinary dashboard se>
+   CLOUDINARY_API_SECRET   = <Cloudinary dashboard se>
    ```
 
    JWT_SECRET banane ke liye:
    ```bash
    node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
    ```
+
+### Cloudinary (photo upload) — free account
+
+Admin panel se product ki photo aur customer ke review ki photo seedha
+Cloudinary par jaati hai. Free plan (25 GB) is site ke liye kaafi se zyada hai.
+
+1. [cloudinary.com](https://cloudinary.com) par free account banaiye
+2. **Dashboard** par upar teen cheezein dikhti hain — **Cloud Name**, **API Key**,
+   **API Secret** (API Secret dekhne ke liye "reveal" dabana padta hai)
+3. Teeno ko Render ke Environment mein upar wale naamon se daal dijiye
+4. Render apne aap dobara deploy karega
+
+**API Secret kisi ko mat bhejiye** — na chat mein, na GitHub par. Woh sirf
+Render ke Environment mein aur aapki local `server/.env` file mein rehna chahiye.
+
+Chalu hua ya nahi, ye admin panel → **Product → Photos** mein dikh jaata hai:
+keys na hon to wahan peela warning box aata hai aur upload band rehta hai —
+baaki poori site waise ki waise chalti rehti hai.
+
+Cloudinary par folder apne aap bante hain:
+`gajuu/product` (product ki photo) aur `gajuu/reviews` (customer ki photo).
 
 4. **Create Web Service** → deploy hone dein (~3 min)
 5. Check karein: `https://gds-api.onrender.com/api/health` → `{"ok":true,...}` aana chahiye

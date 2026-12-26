@@ -18,12 +18,18 @@ export function localizeProduct(product, lang) {
     note: lang === "hi" ? pick(v.noteHi, v.note) : v.note,
   }));
 
-  if (lang !== "hi") return { ...product, variants };
+  const images = (product.images || []).map((im) => ({
+    ...im,
+    alt: lang === "hi" ? pick(im.altHi, im.alt) : im.alt,
+  }));
+
+  if (lang !== "hi") return { ...product, variants, images };
 
   const hi = product.hi || {};
   return {
     ...product,
     variants,
+    images,
     name: pick(hi.name, product.name),
     tagline: pick(hi.tagline, product.tagline),
     shortDescription: pick(hi.shortDescription, product.shortDescription),
@@ -50,5 +56,6 @@ export function localizeReviews(reviews, lang) {
     ...r,
     title: pick(r.titleHi, r.title),
     body: pick(r.bodyHi, r.body),
+    reply: r.reply ? { ...r.reply, text: pick(r.reply.textHi, r.reply.text) } : r.reply,
   }));
 }
