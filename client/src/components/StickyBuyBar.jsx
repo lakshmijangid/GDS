@@ -44,7 +44,7 @@ export default function StickyBuyBar() {
                   <span className="text-xs text-fg-muted/60 line-through">{inr(product.mrp)}</span>
                 )}
               </p>
-              <p className="mt-0.5 truncate text-[11px] text-fg-muted">{t("hero.noPayNow")}</p>
+              <p className="mt-0.5 truncate text-[11px] text-fg-muted">{t("hero.allIndiaShort")}</p>
             </div>
 
             {/* Phone par order karna is audience ka sabse bada channel hai —

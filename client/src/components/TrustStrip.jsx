@@ -8,8 +8,8 @@ export default function TrustStrip() {
   const { t } = useLang();
 
   const items = [
-    t("trust.cod"),
-    t("trust.freeDelivery"),
+    t("trust.allIndia"),
+    t("trust.codSelected"),
     t("trust.returnPolicy"),
     t("trust.warranty"),
     t("trust.madeInIndia"),

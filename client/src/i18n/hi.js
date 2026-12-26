@@ -48,14 +48,15 @@ export default {
 
   hero: {
     trustedBy: "{n}+ परिवारों का भरोसा",
-    titleA: "हर क़दम पर",
-    titleB: "भरोसा",
+    titleA: "हर कदम पर सारा विश्वास",
+    titleB: "और आत्मनिर्भरता",
     save: "{n}% की बचत",
-    orderCod: "कैश ऑन डिलीवरी पर ऑर्डर करें",
+    orderCod: "ऑर्डर करें — पूरे भारत में डिलीवरी",
     orderPhone: "फ़ोन पर ऑर्डर करें",
-    noPayNow: "अभी कुछ नहीं देना — सामान मिलने पर भुगतान करें।",
-    freeDelivery: "निःशुल्क डिलीवरी",
-    acrossIndia: "पूरे भारत में",
+    noPayNow: "चुनिंदा पिन कोड के लिए: अभी कुछ नहीं देना — सामान मिलने पर भुगतान करें।",
+    allIndiaShort: "पूरे भारत में डिलीवरी",
+    freeDelivery: "पूरे भारत में डिलीवरी",
+    acrossIndia: "सीधे घर तक",
     returnDays: "{n} दिन में वापसी",
     noQuestions: "बिना किसी सवाल के",
     warrantyMonths: "{n} महीने",
@@ -67,8 +68,8 @@ export default {
   },
 
   trust: {
-    cod: "कैश ऑन डिलीवरी",
-    freeDelivery: "पूरे भारत में निःशुल्क डिलीवरी",
+    allIndia: "पूरे भारत में डिलीवरी",
+    codSelected: "चुनिंदा पिन कोड पर डिलीवरी पर भुगतान",
     returnPolicy: "7 दिन की वापसी नीति",
     warranty: "1 वर्ष की वारंटी",
     madeInIndia: "भारत में निर्मित",
@@ -77,8 +78,8 @@ export default {
 
   features: {
     eyebrow: "ख़ूबियाँ",
-    titleA: "एक छड़ी जो वाक़ई",
-    titleB: "सहारा देती है",
+    titleA: "ये स्टिक नहीं, बल्कि",
+    titleB: "बुज़ुर्गों का साथी है",
     subtitle: "हर ख़ूबी किसी असली ज़रूरत से बनी है — दिखावे के लिए नहीं।",
   },
 

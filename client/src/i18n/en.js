@@ -48,14 +48,15 @@ export default {
 
   hero: {
     trustedBy: "Trusted by {n}+ families",
-    titleA: "Confidence in",
-    titleB: "every step",
+    titleA: "Every step with confidence",
+    titleB: "and independence",
     save: "{n}% off",
-    orderCod: "Order with Cash on Delivery",
+    orderCod: "Order now — All India delivery",
     orderPhone: "Order by phone",
-    noPayNow: "Pay nothing now — pay when it arrives.",
-    freeDelivery: "Free delivery",
-    acrossIndia: "Across India",
+    noPayNow: "Selected PIN codes: pay nothing now — pay when it arrives.",
+    allIndiaShort: "Delivered all over India",
+    freeDelivery: "All India delivery",
+    acrossIndia: "To your doorstep",
     returnDays: "{n}-day return",
     noQuestions: "No questions asked",
     warrantyMonths: "{n} months",
@@ -67,8 +68,8 @@ export default {
   },
 
   trust: {
-    cod: "Cash on Delivery",
-    freeDelivery: "Free delivery across India",
+    allIndia: "All India delivery",
+    codSelected: "Pay on delivery in selected PIN codes",
     returnPolicy: "7-day return policy",
     warranty: "1-year warranty",
     madeInIndia: "Made in India",
@@ -77,8 +78,8 @@ export default {
 
   features: {
     eyebrow: "Features",
-    titleA: "A stick that truly",
-    titleB: "supports",
+    titleA: "Not just a stick —",
+    titleB: "a companion for elders",
     subtitle: "Every feature comes from a real need — not from a spec sheet.",
   },
 

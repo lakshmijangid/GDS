@@ -40,9 +40,9 @@ export async function seedData() {
   const s = await Settings.get();
   s.brandName = "GAJUU Digital Stick";
   s.announcement =
-    "Tested by 50+ users · INSPIRE Award — district, state and national level · Cash on Delivery across India";
+    "Tested by 50+ users · INSPIRE Award — district, state and national level · Delivered all over India";
   s.announcementHi =
-    "50+ लोगों द्वारा परखा गया · INSPIRE Award — ज़िला, राज्य व राष्ट्रीय स्तर · पूरे भारत में कैश ऑन डिलीवरी";
+    "50+ लोगों द्वारा परखा गया · INSPIRE Award — ज़िला, राज्य व राष्ट्रीय स्तर · पूरे भारत में डिलीवरी";
   s.phone = "9929485161";
   s.whatsapp = "9929485161";
   s.email = "sgajanand895@gmail.com";

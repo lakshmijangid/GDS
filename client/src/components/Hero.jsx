@@ -129,7 +129,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-4 text-sm text-fg-muted/80"
+            className="mt-4 max-w-md pr-16 text-sm text-fg-muted/80 sm:pr-0"
           >
             {t("hero.noPayNow")}
           </motion.p>

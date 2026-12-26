@@ -362,3 +362,16 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
+
+/* ------------------------------------------------------------------ *
+ * Devanagari: letter-spacing matra aur conjunct tod deti hai
+ * (ख़ूबियाँ -> "ख़ू बि याँ"). Isliye Hindi mein har tracking normal.
+ *
+ * Ye jaan-bujhkar kisi @layer ke bahar hai — Tailwind v4 mein layer ka
+ * kram specificity se upar hota hai, to base layer se utilities
+ * (tracking-wider) aur components (.eyebrow) ko haraaya nahi ja sakta.
+ * ------------------------------------------------------------------ */
+html.lang-hi .eyebrow,
+html.lang-hi [class*="tracking-"] {
+  letter-spacing: normal;
+}

@@ -24,7 +24,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const { settings } = useSite();
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
   const links = linkDefs.map((l) => ({ ...l, label: t(l.key) }));
@@ -231,10 +231,7 @@ export default function Navbar() {
                 <ThemeToggle />
               </div>
 
-              {/* Devanagari mein wide tracking conjunct tod deti hai (मे न् यू) */}
-              <p className={`mt-8 text-[11px] font-semibold uppercase text-fg-muted/70 ${
-                lang === "hi" ? "" : "tracking-[0.18em]"
-              }`}>
+              <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-muted/70">
                 {t("nav.menu")}
               </p>
 
@@ -279,10 +276,10 @@ export default function Navbar() {
 
                 <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-surface px-4 py-3.5">
                   <p className="flex items-center gap-2 text-[13px] text-fg-muted">
-                    <ShieldCheck size={16} className="shrink-0 text-gold-ui" /> {t("trust.cod")}
+                    <ShieldCheck size={16} className="shrink-0 text-gold-ui" /> {t("trust.allIndia")}
                   </p>
                   <p className="flex items-center gap-2 text-[13px] text-fg-muted">
-                    <Truck size={16} className="shrink-0 text-gold-ui" /> {t("trust.freeDelivery")}
+                    <Truck size={16} className="shrink-0 text-gold-ui" /> {t("trust.codSelected")}
                   </p>
                 </div>
               </div>

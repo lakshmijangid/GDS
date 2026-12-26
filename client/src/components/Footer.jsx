@@ -96,7 +96,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-3 border-t border-on-ink/10 pt-6 sm:mt-14 text-xs text-on-ink/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {settings?.brandName || t("common.brand")}. {t("footer.rights")}</p>
           <p className="flex items-center gap-4">
-            <span>{t("trust.cod")}</span>
+            <span>{t("trust.allIndia")}</span>
             <span className="h-1 w-1 rounded-full bg-on-ink/30" />
             <span>{t("hero.returnDays", { n: product?.returnDays || 7 })}</span>
             <span className="h-1 w-1 rounded-full bg-on-ink/30" />
