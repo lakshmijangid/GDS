@@ -26,7 +26,7 @@ export async function seedData() {
   let admin = await Admin.findOne({ email });
   if (!admin) {
     admin = await Admin.create({
-      name: process.env.ADMIN_NAME || "Gajju Admin",
+      name: process.env.ADMIN_NAME || "GAJUU Admin",
       email,
       passwordHash: await Admin.hashPassword(password),
       role: "owner",
@@ -46,7 +46,7 @@ export async function seedData() {
   s.phone = "9929485161";
   s.whatsapp = "9929485161";
   s.email = "sgajanand895@gmail.com";
-  s.addressText = "Gajju Research Tech, Jaisangsar, Churu, Rajasthan";
+  s.addressText = "GAJUU Research Tech, Jaisangsar, Churu, Rajasthan";
   s.shippingFee = 0;
   s.freeShippingAbove = 0;
   s.codExtraFee = 0;

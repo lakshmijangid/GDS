@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useScrollLock } from "../lib/scrollLock";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import {
@@ -42,10 +43,7 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
+  useScrollLock(open);
 
   // Scroll spy — kaunsa section screen par hai
   useEffect(() => {
@@ -208,7 +206,8 @@ export default function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label={t("nav.menu")}
-              className="ml-auto flex h-full w-[88%] max-w-sm flex-col overflow-y-auto rounded-l-[1.75rem]
+              data-lenis-prevent
+              className="ml-auto flex h-full w-[88%] max-w-sm flex-col overscroll-contain overflow-y-auto rounded-l-[1.75rem]
                          border-l border-fg/10 bg-bg pl-5
                          pt-[max(1.25rem,env(safe-area-inset-top))]
                          pb-[max(1.25rem,env(safe-area-inset-bottom))]

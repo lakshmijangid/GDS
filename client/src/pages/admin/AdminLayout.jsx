@@ -99,7 +99,7 @@ export default function AdminLayout() {
 
       {/* Mobile topbar */}
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-fg/8 bg-bg/90 px-4 py-3 backdrop-blur-xl lg:hidden">
-        <span className="font-display text-lg font-semibold">Gajju Admin</span>
+        <span className="font-display text-lg font-semibold">GAJUU Admin</span>
         <div className="flex items-center gap-2">
         <LanguageToggle compact />
         <ThemeToggle />

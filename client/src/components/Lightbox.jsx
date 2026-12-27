@@ -1,4 +1,5 @@
 import { useEffect, useCallback, useRef, useState } from "react";
+import { useScrollLock } from "../lib/scrollLock";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -36,13 +37,10 @@ export default function Lightbox({ photos = [], index = 0, onClose, onIndex }) {
       if (e.key === "ArrowLeft") go(i - 1);
     };
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open, i, go, onClose]);
+
+  useScrollLock(open);
 
   if (!open) return null;
   const photo = photos[i];

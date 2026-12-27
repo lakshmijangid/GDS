@@ -5,7 +5,7 @@ const settingsSchema = new mongoose.Schema(
   {
     key: { type: String, default: "main", unique: true },
 
-    brandName: { type: String, default: "Gajju Digital Stick" },
+    brandName: { type: String, default: "GAJUU Digital Stick" },
     announcement: { type: String, default: "" },
     announcementHi: { type: String, default: "" },
 

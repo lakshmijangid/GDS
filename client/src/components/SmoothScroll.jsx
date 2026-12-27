@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { useLocation } from "react-router-dom";
+import { registerLenis } from "../lib/scrollLock";
 
 /**
  * Lenis smooth scroll — wahi "premium site" wala feel.
@@ -19,6 +20,8 @@ export default function SmoothScroll({ enabled = true }) {
       smoothWheel: true,
       touchMultiplier: 1.6,
     });
+    // Modal/drawer khulne par isi instance ko rokna hota hai
+    registerLenis(lenis);
 
     let rafId;
     const raf = (time) => {
@@ -55,6 +58,7 @@ export default function SmoothScroll({ enabled = true }) {
     return () => {
       document.removeEventListener("click", onClick);
       cancelAnimationFrame(rafId);
+      registerLenis(null);
       lenis.destroy();
     };
   }, [enabled]);
